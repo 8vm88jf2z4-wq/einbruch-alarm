@@ -33,6 +33,22 @@ RELEVANTE_WOERTER = ["einbruch", "eingebrochen", "einbrecher", "einbrüche",
                      "verdächtige männer", "verdächtiges fahrzeug", "verdächtigen fahrzeug",
                      "verdächtige beobachtung", "verdächtige wahrnehmung"]
 
+# Verdächtige Personen/Fahrzeuge in Polizeimeldungen: Gelb-Rot (wenn kein Einbruch)
+VERDACHT_WOERTER = ["verdächtige person", "verdächtigen person", "verdächtiger mann",
+                    "verdächtige männer", "verdächtiges fahrzeug", "verdächtigen fahrzeug",
+                    "verdächtige beobachtung", "verdächtige wahrnehmung"]
+# Folgemeldungen zu älteren Fällen sind kein neues Ereignis
+FOLGE_WOERTER = ["fortschreibung", "nachtrag", "folgemeldung", "korrektur", "update:"]
+
+
+def fingerabdruck(m):
+    """Gleicher Text = gleiche Meldung, auch wenn zwei Behörden sie veröffentlichen."""
+    woerter = re.findall(r"[a-zäöüß0-9]+", m["text"].lower())[:60]
+    if len(woerter) < 15:  # zu wenig Text: Titel ohne Behördenkürzel und Ortsvorspann
+        woerter = re.findall(r"[a-zäöüß0-9]+", m["titel"].lower().split(":")[-1])
+    return hashlib.sha1(" ".join(woerter).encode("utf-8")).hexdigest()[:16]
+
+
 # Reine Präventions- oder Tipp-Meldungen sind kein Einbruch und dürfen die Ampel nicht erhöhen
 PRAEVENTION_WOERTER = ["einbruchschutz", "einbruchsschutz", "prävention", "einbruchradar",
                        "einbruchsradar", "beratungsstelle"]
@@ -51,6 +67,9 @@ EINBRUCH_WOERTER = ["einbruch", "eingebrochen", "einbrecher", "einbrüche",
                     "aufgehebelt", "aufzuhebeln", "hebelspuren"]
 
 STATE_FILE = "state.json"
+# Eigener Kanal nur für Moritz: Hinweise bei Störungen (Feed-Ausfall, Formatänderung)
+ADMIN_TOPIC = os.environ.get("NTFY_ADMIN_TOPIC", "").strip() or "windberg-admin-8763b95767"
+STOERUNG_AB = 3   # so viele Läufe in Folge ohne Daten, bevor gemeldet wird
 # Link zur veröffentlichten CSV der Formular-Antworten, kommt aus dem Secret FORMULAR_CSV
 FORMULAR_CSV = os.environ.get("FORMULAR_CSV", "").strip()
 NTFY_SERVER = "https://ntfy.sh"
@@ -180,13 +199,26 @@ def main():
     neu_gesehen = []
     treffer = []
     feeds_gelesen = 0
+    fingerabdruecke = set(status.get("fingerabdruecke", []))
+    neue_abdruecke = []
+    gesundheit = status.setdefault("gesundheit", {})
+    stoerungen = []
 
     for quelle, url in FEEDS.items():
         try:
             meldungen = list(lies_meldungen(hole_feed(url)))
+            if not meldungen:
+                raise ValueError("Feed enthält keine Meldungen (Format geändert?)")
         except Exception as e:  # ein Feed-Ausfall soll den anderen nicht stoppen
             print(f"Warnung: {quelle} nicht erreichbar: {e}")
+            gesundheit[quelle] = gesundheit.get(quelle, 0) + 1
+            n = gesundheit[quelle]
+            if n == STOERUNG_AB or (n > STOERUNG_AB and n % 24 == 0):
+                stoerungen.append(f"{quelle} liefert seit {n} Läufen keine Daten ({e}).")
             continue
+        if gesundheit.get(quelle, 0) >= STOERUNG_AB:
+            stoerungen.append(f"{quelle} ist wieder erreichbar.")
+        gesundheit[quelle] = 0
         feeds_gelesen += 1
         print(f"{quelle}: {len(meldungen)} Meldungen gelesen")
         for m in meldungen:
@@ -194,19 +226,30 @@ def main():
                 continue
             neu_gesehen.append(m["id"])
             gesehen.add(m["id"])
+            abdruck = fingerabdruck(m)
+            if abdruck in fingerabdruecke:
+                print(f"Übersprungen (doppelt, schon von anderer Behörde): {m['titel']}")
+                continue
+            fingerabdruecke.add(abdruck)
+            neue_abdruecke.append(abdruck)
             gesamt = (m["titel"] + " " + m["text"]).lower()
+            folgemeldung = any(w in m["titel"].lower() for w in FOLGE_WOERTER)
             ist_einbruch = (any(w in gesamt for w in ("einbruch", "eingebrochen", "einbrecher", "einbrüche"))
-                            and ist_tat(gesamt))
+                            and ist_tat(gesamt) and not folgemeldung)
             fund = STADTTEIL_RE.search(m["titel"] + " " + m["text"])
             ort = next(s for s in STADTTEILE if s.lower() == fund.group(1).lower()) if fund else ""
             if ist_einbruch:  # für die Risikoampel merken
                 status["einbrueche"].append({"datum": m["datum"], "zeit": m["zeit"], "lokal": bool(fund),
                                              "ort": ort, "titel": m["titel"][:120]})
+            elif fund and not folgemeldung and any(w in gesamt for w in VERDACHT_WOERTER):
+                status["beobachtungen"].append({"datum": m["datum"], "zeit": m["zeit"],
+                                                "art": f"Polizeimeldung: verdächtige Person/Fahrzeug ({ort})"})
             if fund and not any(w in gesamt for w in RELEVANTE_WOERTER):
                 print(f"Übersprungen (nicht relevant): {m['titel']}")
             elif fund:
-                dringend = any(w in gesamt for w in EINBRUCH_WOERTER) and ist_tat(gesamt)
-                treffer.append((quelle, ort, m, dringend))
+                dringend = (any(w in gesamt for w in EINBRUCH_WOERTER) and ist_tat(gesamt)
+                            and not folgemeldung)
+                treffer.append((quelle, ort, m, dringend, folgemeldung))
 
     # Meldeformular: neue Einträge sofort weitermelden und für die Ampel merken.
     # In state.json (öffentlich) landen nur Datum und Art, keine Orte oder Beschreibungen.
@@ -248,8 +291,9 @@ def main():
                    "wenn die Polizei etwas aus Windberg und Umgebung meldet.")
         print("Erster Lauf: bestehende Meldungen gemerkt, keine alten Treffer gesendet.")
     else:
-        for quelle, ort, m, dringend in treffer:
-            kopf = ("EINBRUCH: " if dringend else "Polizeimeldung: ") + ort
+        for quelle, ort, m, dringend, folgemeldung in treffer:
+            kopf = ("EINBRUCH: " if dringend else
+                    "Polizeimeldung (Folgemeldung): " if folgemeldung else "Polizeimeldung: ") + ort
             sende_push(topic, kopf, f"{m['titel']}\n({quelle})", m["link"], dringend)
             print(f"Gesendet: {kopf} – {m['titel']}")
         for e in formular_neu:
@@ -267,6 +311,14 @@ def main():
     # Status speichern: max. 1000 Kennungen, plus wöchentliches Lebenszeichen,
     # damit GitHub den Zeitplan nicht nach 60 Tagen ohne Aktivität abschaltet.
     status["seen"] = (status["seen"] + neu_gesehen)[-1000:]
+    status["fingerabdruecke"] = (status.get("fingerabdruecke", []) + neue_abdruecke)[-500:]
+    status["letzter_lauf"] = datetime.now().astimezone().isoformat(timespec="minutes")
+    for text in stoerungen:  # nur an den Admin-Kanal, nicht an die Nachbarschaft
+        try:
+            sende_push(ADMIN_TOPIC, "Störung Einbruch-Ampel", text, prioritaet=4)
+            print(f"Störung gemeldet: {text}")
+        except Exception as ex:
+            print(f"Warnung: Störungsmeldung nicht gesendet: {ex}")
     status.setdefault("seit", date.today().isoformat())  # Start der Aufzeichnung für den Trendvergleich
     grenze = (date.today() - timedelta(days=90)).isoformat()
     status["einbrueche"] = [e for e in status["einbrueche"] if e["datum"] >= grenze]

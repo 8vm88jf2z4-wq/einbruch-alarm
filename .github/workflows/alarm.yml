@@ -2,7 +2,7 @@ name: Einbruch-Alarm
 
 on:
   schedule:
-    - cron: "*/15 * * * *"   # alle 15 Minuten
+    - cron: "23 * * * *"     # stündlich um :23 (krumme Minute = weniger Verspätung bei GitHub)
   workflow_dispatch:          # erlaubt den manuellen Start über "Run workflow"
 
 permissions:

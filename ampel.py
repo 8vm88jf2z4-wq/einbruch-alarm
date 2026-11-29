@@ -2,7 +2,7 @@
 Stufen: ROT = Einbruch/Einbruchsversuch in der Nähe (7 Tage), GELB-ROT = verdächtige
 Beobachtung (3 Tage), sonst GELB oder GRÜN nach Punkten für Dunkelheit, Wetter, Kalender, Trend.
 - sonntags gegen 18:30 Uhr: Wochenausblick für die kommende Woche
-- alle 15 Minuten (python3 ampel.py pruefen, aus dem Alarm-Lauf): Nachricht nur, wenn die
+- stündlich (python3 ampel.py pruefen, aus dem Alarm-Lauf): Nachricht nur, wenn die
   Ampel durch ein neues Ereignis auf Gelb-Rot oder Rot steigt
 Läuft über GitHub Actions (siehe .github/workflows/ampel.yml).
 """
@@ -38,7 +38,7 @@ PUNKTE = {
 }
 # Weitere Großveranstaltungen von Hand eintragen: date(Jahr, Monat, Tag): "Name"
 VERANSTALTUNGEN = {
-    date(2026, 11, 21): "Heimspiel Borussia – Dortmund",
+    # Beispiel: date(2026, 12, 12): "Weihnachtsmarkt",
 }
 # Von Hand nachgetragene Meldungen (z. B. aus der WhatsApp-Gruppe) stehen in meldungen.csv:
 # eine Zeile pro Meldung: Datum;Art;Ort  (Art: einbruch = in unserer Nähe, 4 Punkte für 7 Tage;
@@ -383,7 +383,10 @@ def statusnachricht(stufe, gruende, su):
 
 
 def lade_ereignisse(status):
-    einbrueche = list(status.get("einbrueche", []))
+    # Folgemeldungen zu älteren Fällen zählen nicht als neuer Einbruch (auch alte Einträge)
+    einbrueche = [e for e in status.get("einbrueche", [])
+                  if not any(w in e.get("titel", "").lower() for w in ("fortschreibung", "nachtrag",
+                                                                       "folgemeldung", "korrektur"))]
     beobachtungen = list(status.get("beobachtungen", []))
     for m in lade_manuelle_meldungen():
         if m["art"] == "einbruch":
@@ -396,7 +399,7 @@ def lade_ereignisse(status):
 
 
 def pruefe_wechsel(topic, status, jetzt):
-    """Läuft alle 15 Minuten nach alarm.py. Meldet nur, wenn die Ampel durch ein neues
+    """Läuft stündlich nach alarm.py. Meldet nur, wenn die Ampel durch ein neues
     Ereignis auf Gelb-Rot oder Rot steigt. Speichert die Ereignisstufe in state.json."""
     heute = jetzt.date()
     einbrueche, beobachtungen = lade_ereignisse(status)
@@ -414,6 +417,27 @@ def pruefe_wechsel(topic, status, jetzt):
     status["ampel_ereignisstufe"] = neu
     with open(STATE_FILE, "w", encoding="utf-8") as f:
         json.dump(status, f, ensure_ascii=False, indent=1)
+
+
+ADMIN_TOPIC = os.environ.get("NTFY_ADMIN_TOPIC", "").strip() or "windberg-admin-8763b95767"
+
+
+def pruefe_lebenszeichen(status, jetzt):
+    """Sonntags: Ist der Einbruch-Alarm in den letzten 6 Stunden gelaufen? Sonst Admin-Hinweis."""
+    try:
+        letzter = datetime.fromisoformat(status["letzter_lauf"])
+        stunden = (jetzt - letzter).total_seconds() / 3600
+    except (KeyError, ValueError, TypeError):
+        print("Lebenszeichen: noch kein Zeitstempel vorhanden")
+        return
+    print(f"Lebenszeichen: letzter Alarm-Lauf vor {stunden:.1f} Std.")
+    if stunden > 6:
+        try:
+            sende_push(ADMIN_TOPIC, "Störung Einbruch-Ampel",
+                       f"Der Einbruch-Alarm ist seit {stunden:.0f} Stunden nicht mehr gelaufen. "
+                       "Bitte unter Actions in GitHub nachsehen.")
+        except Exception as ex:
+            print(f"Warnung: Störungsmeldung nicht gesendet: {ex}")
 
 
 def main():
@@ -446,6 +470,7 @@ def main():
                   "der andere Start sendet.")
             return
 
+    pruefe_lebenszeichen(status, jetzt)
     ferien = lade_schulferien(heute, heute + timedelta(days=8))
     regen = lade_regen(heute, 8)
     einbrueche, beobachtungen = lade_ereignisse(status)
