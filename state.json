@@ -154,5 +154,11 @@
  ],
  "beobachtungen": [],
  "seit": "2026-11-21",
- "ampel_ereignisstufe": "KEINE"
+ "ampel_ereignisstufe": "KEINE",
+ "gesundheit": {
+  "Polizei Mönchengladbach": 0,
+  "Kreispolizei Viersen": 0
+ },
+ "fingerabdruecke": [],
+ "letzter_lauf": "2026-11-29T15:03+00:00"
 }
