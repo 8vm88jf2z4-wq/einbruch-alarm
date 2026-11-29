@@ -405,11 +405,17 @@ def main():
     if not (test or sonntag):
         print(f"Unbekannter Modus '{modus}', nichts zu tun.")
         return
-    # GitHub plant in UTC: sonntags laufen zwei Starts, gesendet wird nur der
-    # um ca. 18:30 Uhr deutscher Zeit (funktioniert so in Winter- und Sommerzeit).
-    if sonntag and jetzt.hour != 18:
-        print(f"Sonntagslauf um {jetzt:%H:%M} Uhr übersprungen, der andere Start sendet.")
-        return
+    # GitHub plant in UTC: sonntags gibt es zwei Starts (16:25 und 17:25 UTC). Gesendet wird nur
+    # der, der zur aktuellen Zeitzone passt (Winter: 17 UTC, Sommer: 16 UTC = jeweils 18:25 Uhr).
+    # Entschieden wird nach dem geplanten Start, nicht nach der tatsächlichen Startzeit,
+    # damit verspätete Läufe bei GitHub keinen doppelten Ausblick erzeugen.
+    if sonntag:
+        geplante_stunde = int(modus.split()[1])
+        versatz = int(jetzt.utcoffset().total_seconds() // 3600)
+        if geplante_stunde != 18 - versatz:
+            print(f"Sonntagsstart {geplante_stunde}:25 UTC passt nicht zur Zeitzone (UTC+{versatz}), "
+                  "der andere Start sendet.")
+            return
 
     ferien = lade_schulferien(heute, heute + timedelta(days=8))
     regen = lade_regen(heute, 8)

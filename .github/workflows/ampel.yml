@@ -2,7 +2,8 @@ name: Risikoampel
 
 on:
   schedule:
-    - cron: "25 16,17 * * 0" # sonntags: Wochenausblick, gesendet wird der Lauf um ca. 18:30 Uhr
+    - cron: "25 16 * * 0"   # sonntags 18:25 Uhr Sommerzeit: Wochenausblick
+    - cron: "25 17 * * 0"   # sonntags 18:25 Uhr Winterzeit: Wochenausblick
   workflow_dispatch:         # manueller Start = Testlauf: Wochenausblick + heutiger Stand
 # Warnungen bei einem Wechsel auf Rot oder Gelb-Rot prüft der Einbruch-Alarm alle 15 Minuten.
 
