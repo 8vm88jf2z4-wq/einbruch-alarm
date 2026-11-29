@@ -1,7 +1,7 @@
 """Einbruch-Risikoampel Windberg
 Stufen: ROT = Einbruch/Einbruchsversuch in der Nähe (7 Tage), GELB-ROT = verdächtige
 Beobachtung (3 Tage), sonst GELB oder GRÜN nach Punkten für Dunkelheit, Wetter, Kalender, Trend.
-- sonntags gegen 18:30 Uhr: Wochenausblick für die kommende Woche
+- sonntags ca. 17–18 Uhr: Wochenausblick für die kommende Woche
 - stündlich (python3 ampel.py pruefen, aus dem Alarm-Lauf): Nachricht nur, wenn die
   Ampel durch ein neues Ereignis auf Gelb-Rot oder Rot steigt
 Läuft über GitHub Actions (siehe .github/workflows/ampel.yml).
@@ -458,15 +458,16 @@ def main():
     if not (test or sonntag):
         print(f"Unbekannter Modus '{modus}', nichts zu tun.")
         return
-    # GitHub plant in UTC: sonntags gibt es zwei Starts (16:25 und 17:25 UTC). Gesendet wird nur
-    # der, der zur aktuellen Zeitzone passt (Winter: 17 UTC, Sommer: 16 UTC = jeweils 18:25 Uhr).
+    # GitHub plant in UTC: sonntags gibt es zwei Starts (14:37 und 15:37 UTC). Gesendet wird nur
+    # der, der zur aktuellen Zeitzone passt (Winter: 15 UTC, Sommer: 14 UTC = jeweils 16:37 Uhr).
+    # Mit den üblichen GitHub-Verspätungen (30–90 Min.) kommt der Ausblick ca. 17–18 Uhr an.
     # Entschieden wird nach dem geplanten Start, nicht nach der tatsächlichen Startzeit,
     # damit verspätete Läufe bei GitHub keinen doppelten Ausblick erzeugen.
     if sonntag:
         geplante_stunde = int(modus.split()[1])
         versatz = int(jetzt.utcoffset().total_seconds() // 3600)
-        if geplante_stunde != 18 - versatz:
-            print(f"Sonntagsstart {geplante_stunde}:25 UTC passt nicht zur Zeitzone (UTC+{versatz}), "
+        if geplante_stunde != 16 - versatz:
+            print(f"Sonntagsstart {geplante_stunde}:37 UTC passt nicht zur Zeitzone (UTC+{versatz}), "
                   "der andere Start sendet.")
             return
 
