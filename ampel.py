@@ -335,14 +335,17 @@ def sende_push(topic, titel, nachricht, dringend=False, tags=None):
 
 
 def wochenausblick(start, ferien, regen, einbrueche, beobachtungen=(), veranstaltungen=None, seit=None):
-    zeilen = []
+    zeilen, stufen = [], []
     for i in range(7):
         tag = start + timedelta(days=i)
         stufe, gruende, _ = bewerte(tag, ferien, regen, einbrueche, beobachtungen, veranstaltungen, seit)
+        stufen.append(stufe)
         zeile = f"{SYMBOL[stufe]} {WOCHENTAGE[tag.weekday()]} {tag:%d.%m.}"
         if stufe != "GRÜN":
             zeile += ": " + ", ".join(gruende)
         zeilen.append(zeile)
+    if all(st == "GRÜN" for st in stufen):
+        zeilen.insert(0, "Normales Risiko – trotzdem wachsam bleiben.\n")
     zeilen.append("\nRegen ist nur für die nächsten Tage verlässlich, neue Ereignisse ändern die Ampel kurzfristig.")
     return "\n".join(zeilen)
 
