@@ -334,6 +334,33 @@ def sende_push(topic, titel, nachricht, dringend=False, tags=None):
     urllib.request.urlopen(req, timeout=30).read()
 
 
+def wochen_hinweis(start, stufen):
+    """Kopfzeile aus dem Wochendurchschnitt (Grün 0, Gelb 1, Gelb-Rot 2, Rot 3).
+    Einzelne rote oder gelb-rote Tage werden zusätzlich genannt, damit sie im Schnitt
+    nicht untergehen."""
+    schnitt = sum(RANG[st] for st in stufen) / len(stufen)
+
+    def tage_mit(min_rang):
+        tage = [WOCHENTAGE[(start + timedelta(days=i)).weekday()]
+                for i, st in enumerate(stufen) if RANG[st] >= min_rang]
+        return tage, (" und ".join([", ".join(tage[:-1]), tage[-1]]) if len(tage) > 1 else "".join(tage))
+
+    if schnitt < 0.5:
+        tage, tage_text = tage_mit(2)
+        if not tage:
+            return "🟢 Normales Risiko – trotzdem wachsam bleiben."
+        art = "hohes" if any(st == "ROT" for st in stufen) else "deutlich erhöhtes"
+        bitte = "bitte diesen Tag beachten" if len(tage) == 1 else "bitte diese Tage beachten"
+        return f"🟢 Überwiegend normales Risiko, am {tage_text} aber {art} Risiko – {bitte}."
+    if schnitt < 1.5:
+        tage, tage_text = tage_mit(3)
+        zusatz = f" Hohes Risiko am {tage_text}." if tage else ""
+        return "🟡 Erhöhtes Risiko in dieser Woche – bitte aufmerksam sein." + zusatz
+    if schnitt < 2.5:
+        return "🟡🔴 Deutlich erhöhtes Risiko in dieser Woche – bitte besonders aufmerksam sein."
+    return "🔴 Hohes Risiko in dieser Woche – bitte besonders wachsam sein."
+
+
 def wochenausblick(start, ferien, regen, einbrueche, beobachtungen=(), veranstaltungen=None, seit=None):
     zeilen, stufen = [], []
     for i in range(7):
@@ -344,8 +371,7 @@ def wochenausblick(start, ferien, regen, einbrueche, beobachtungen=(), veranstal
         if stufe != "GRÜN":
             zeile += ": " + ", ".join(gruende)
         zeilen.append(zeile)
-    if all(st == "GRÜN" for st in stufen):
-        zeilen.insert(0, "Normales Risiko – trotzdem wachsam bleiben.\n")
+    zeilen.insert(0, wochen_hinweis(start, stufen) + "\n")
     zeilen.append("\nRegen ist nur für die nächsten Tage verlässlich, neue Ereignisse ändern die Ampel kurzfristig.")
     return "\n".join(zeilen)
 
