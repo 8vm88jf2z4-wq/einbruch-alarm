@@ -16,20 +16,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Polizeimeldungen prüfen
+      - name: Polizeimeldungen prüfen und Ampel-Wechsel melden (je Ort getrennt)
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           FORMULAR_CSV: ${{ secrets.FORMULAR_CSV }}
-        run: python3 alarm.py
-
-      - name: Ampel-Wechsel prüfen
-        env:
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-        run: python3 ampel.py pruefen
+          NTFY_TOPIC_LINDENALLEE: ${{ secrets.NTFY_TOPIC_LINDENALLEE }}
+          FORMULAR_CSV_LINDENALLEE: ${{ secrets.FORMULAR_CSV_LINDENALLEE }}
+        run: |
+          fehler=0
+          for ort in $(python3 -c "import json;print(' '.join(json.load(open('orte.json'))))"); do
+            echo "===== $ort ====="
+            ORT=$ort python3 alarm.py || fehler=1
+            ORT=$ort python3 ampel.py pruefen || fehler=1
+          done
+          exit $fehler
 
       - name: Status speichern
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state.json
+          git add state*.json
           git diff --cached --quiet || (git commit -m "Status aktualisiert" && git push)

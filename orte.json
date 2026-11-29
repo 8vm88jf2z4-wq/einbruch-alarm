@@ -1,0 +1,32 @@
+{
+  "windberg": {
+    "name": "Windberg",
+    "stadtteile": ["Windberg", "Großheide", "Grossheide", "Helenabrunn", "Venn", "Eicken"],
+    "feeds": {
+      "Polizei Mönchengladbach": "https://www.presseportal.de/rss/dienststelle_30127.rss2",
+      "Kreispolizei Viersen": "https://www.presseportal.de/rss/dienststelle_65857.rss2"
+    },
+    "breite": 51.188,
+    "laenge": 6.415,
+    "heimspiele_verein": "gladbach",
+    "topic_secret": "NTFY_TOPIC",
+    "formular_secret": "FORMULAR_CSV",
+    "speicher": "state.json",
+    "meldungen": "meldungen.csv"
+  },
+  "lindenallee": {
+    "name": "Lindenallee Dülken",
+    "stadtteile": ["Dülken", "Duelken", "Schirick", "Bistard"],
+    "feeds": {
+      "Kreispolizei Viersen": "https://www.presseportal.de/rss/dienststelle_65857.rss2",
+      "Polizei Mönchengladbach": "https://www.presseportal.de/rss/dienststelle_30127.rss2"
+    },
+    "breite": 51.250,
+    "laenge": 6.335,
+    "heimspiele_verein": "gladbach",
+    "topic_secret": "NTFY_TOPIC_LINDENALLEE",
+    "formular_secret": "FORMULAR_CSV_LINDENALLEE",
+    "speicher": "state_lindenallee.json",
+    "meldungen": "meldungen_lindenallee.csv"
+  }
+}

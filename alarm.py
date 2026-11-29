@@ -1,4 +1,4 @@
-"""Einbruch-Alarm Windberg
+"""Einbruch-Alarm (mehrere Orte, siehe orte.json)
 Liest die Polizeimeldungen aus dem Presseportal und schickt per ntfy eine
 Push-Nachricht, wenn ein Stadtteil aus der Stichwortliste erwähnt wird.
 Läuft automatisch über GitHub Actions (siehe .github/workflows/alarm.yml).
@@ -12,17 +12,16 @@ import re
 import sys
 import urllib.request
 import xml.etree.ElementTree as ET
+
+from ort import ORT, ORT_NAME, kanal
 from datetime import date, datetime, timedelta
 from email.utils import parsedate_to_datetime
 
 # --- Einstellungen ---------------------------------------------------------
-FEEDS = {
-    "Polizei Mönchengladbach": "https://www.presseportal.de/rss/dienststelle_30127.rss2",
-    "Kreispolizei Viersen": "https://www.presseportal.de/rss/dienststelle_65857.rss2",
-}
+FEEDS = ORT["feeds"]
 
 # Stadtteile, die eine Nachricht auslösen (Groß-/Kleinschreibung egal)
-STADTTEILE = ["Windberg", "Großheide", "Grossheide", "Helenabrunn", "Venn", "Eicken"]
+STADTTEILE = ORT["stadtteile"]
 
 # Wörter, bei denen die Nachricht als dringend markiert wird
 # Nur einbruchsrelevante Meldungen werden verschickt. Unfälle, Brände, Vermisste,
@@ -66,12 +65,12 @@ def ist_tat(text):
 EINBRUCH_WOERTER = ["einbruch", "eingebrochen", "einbrecher", "einbrüche",
                     "aufgehebelt", "aufzuhebeln", "hebelspuren"]
 
-STATE_FILE = "state.json"
+STATE_FILE = ORT["speicher"]
 # Eigener Kanal nur für Moritz: Hinweise bei Störungen (Feed-Ausfall, Formatänderung)
 ADMIN_TOPIC = os.environ.get("NTFY_ADMIN_TOPIC", "").strip() or "windberg-admin-8763b95767"
 STOERUNG_AB = 3   # so viele Läufe in Folge ohne Daten, bevor gemeldet wird
 # Link zur veröffentlichten CSV der Formular-Antworten, kommt aus dem Secret FORMULAR_CSV
-FORMULAR_CSV = os.environ.get("FORMULAR_CSV", "").strip()
+FORMULAR_CSV = os.environ.get(ORT["formular_secret"], "").strip()
 NTFY_SERVER = "https://ntfy.sh"
 # ---------------------------------------------------------------------------
 
@@ -185,9 +184,8 @@ def sende_push(topic, titel, nachricht, link=None, dringend=False, prioritaet=No
 
 
 def main():
-    topic = os.environ.get("NTFY_TOPIC", "").strip()
-    if not topic:
-        sys.exit("Fehler: Das Secret NTFY_TOPIC ist nicht gesetzt.")
+    topic = kanal()
+    print(f"Ort: {ORT_NAME}")
 
     status = lade_status()
     erster_lauf = status is None
@@ -288,7 +286,7 @@ def main():
     if erster_lauf:
         sende_push(topic, "Einbruch-Alarm aktiv",
                    "Das Frühwarnsystem läuft. Du bekommst ab jetzt eine Nachricht, "
-                   "wenn die Polizei etwas aus Windberg und Umgebung meldet.")
+                   f"wenn die Polizei etwas aus {ORT_NAME} und Umgebung meldet.")
         print("Erster Lauf: bestehende Meldungen gemerkt, keine alten Treffer gesendet.")
     else:
         for quelle, ort, m, dringend, folgemeldung in treffer:
@@ -315,7 +313,7 @@ def main():
     status["letzter_lauf"] = datetime.now().astimezone().isoformat(timespec="minutes")
     for text in stoerungen:  # nur an den Admin-Kanal, nicht an die Nachbarschaft
         try:
-            sende_push(ADMIN_TOPIC, "Störung Einbruch-Ampel", text, prioritaet=4)
+            sende_push(ADMIN_TOPIC, f"Störung Einbruch-Ampel ({ORT_NAME})", text, prioritaet=4)
             print(f"Störung gemeldet: {text}")
         except Exception as ex:
             print(f"Warnung: Störungsmeldung nicht gesendet: {ex}")

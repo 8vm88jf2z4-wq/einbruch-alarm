@@ -1,4 +1,4 @@
-"""Einbruch-Risikoampel Windberg
+"""Einbruch-Risikoampel (mehrere Orte, siehe orte.json)
 Stufen: ROT = Einbruch/Einbruchsversuch in der Nähe (7 Tage), GELB-ROT = verdächtige
 Beobachtung (3 Tage), sonst GELB oder GRÜN nach Punkten für Dunkelheit, Wetter, Kalender, Trend.
 - sonntags ca. 17–18 Uhr: Wochenausblick für die kommende Woche
@@ -15,11 +15,13 @@ import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
+from ort import ORT, ORT_NAME, kanal
+
 # --- Einstellungen ---------------------------------------------------------
-BREITE, LAENGE = 51.188, 6.415          # Mönchengladbach-Windberg
+BREITE, LAENGE = ORT["breite"], ORT["laenge"]
 ZONE = ZoneInfo("Europe/Berlin")
 NTFY_SERVER = "https://ntfy.sh"
-STATE_FILE = "state.json"
+STATE_FILE = ORT["speicher"]
 
 GELB_AB = 5   # Punkte aus Rahmenbedingungen für Gelb (Rot/Gelb-Rot nur durch Ereignisse)
 
@@ -44,7 +46,7 @@ VERANSTALTUNGEN = {
 # eine Zeile pro Meldung: Datum;Art;Ort  (Art: einbruch = in unserer Nähe, 4 Punkte für 7 Tage;
 # verdaechtig = 2 Punkte für 3 Tage; region = Einbruch anderswo in der Stadt, zählt für den
 # Trendvergleich). Zeilen mit # am Anfang werden ignoriert.
-MELDUNGEN_DATEI = "meldungen.csv"
+MELDUNGEN_DATEI = ORT["meldungen"]
 
 
 def lade_manuelle_meldungen():
@@ -175,13 +177,15 @@ def lade_regen(von, tage):
 
 
 def lade_heimspiele(jahr):
-    """Heimspiele von Borussia Mönchengladbach über die kostenlose OpenLigaDB."""
+    """Heimspiele des eingestellten Vereins (Bundesliga) über die kostenlose OpenLigaDB."""
     spiele = {}
+    if not ORT.get("heimspiele_verein"):
+        return spiele
     for saison in (jahr - 1, jahr):
         try:
             for m in hole_json(f"https://api.openligadb.de/getmatchdata/bl1/{saison}"):
                 heim = (m.get("team1") or {}).get("teamName", "")
-                if "gladbach" in heim.lower():
+                if ORT.get("heimspiele_verein") and ORT["heimspiele_verein"] in heim.lower():
                     tag = date.fromisoformat(m["matchDateTime"][:10])
                     gast = (m.get("team2") or {}).get("shortName") or (m.get("team2") or {}).get("teamName", "")
                     spiele[tag] = f"Heimspiel Borussia – {gast}"
@@ -410,7 +414,7 @@ def pruefe_wechsel(topic, status, jetzt):
     if alt is not None and neu != "KEINE" and rang(neu) > rang(alt):
         gruende = ereignis_gruende(heute, einbrueche, beobachtungen, jetzt)
         su = sonnenuntergang(heute)
-        sende_push(topic, f"{SYMBOL[neu]} Einbruch-Ampel jetzt {neu}",
+        sende_push(topic, f"{SYMBOL[neu]} Einbruch-Ampel {ORT_NAME} jetzt {neu}",
                    statusnachricht(neu, gruende, su), dringend=(neu == "ROT"),
                    tags=["rotating_light"])
         print(f"Wechsel auf {neu} gemeldet")
@@ -433,7 +437,7 @@ def pruefe_lebenszeichen(status, jetzt):
     print(f"Lebenszeichen: letzter Alarm-Lauf vor {stunden:.1f} Std.")
     if stunden > 6:
         try:
-            sende_push(ADMIN_TOPIC, "Störung Einbruch-Ampel",
+            sende_push(ADMIN_TOPIC, f"Störung Einbruch-Ampel ({ORT_NAME})",
                        f"Der Einbruch-Alarm ist seit {stunden:.0f} Stunden nicht mehr gelaufen. "
                        "Bitte unter Actions in GitHub nachsehen.")
         except Exception as ex:
@@ -441,9 +445,8 @@ def pruefe_lebenszeichen(status, jetzt):
 
 
 def main():
-    topic = os.environ.get("NTFY_TOPIC", "").strip()
-    if not topic:
-        sys.exit("Fehler: Das Secret NTFY_TOPIC ist nicht gesetzt.")
+    topic = kanal()
+    print(f"Ort: {ORT_NAME}")
     modus = sys.argv[1] if len(sys.argv) > 1 else ""
     jetzt = datetime.now(ZONE)
     heute = jetzt.date()
@@ -479,7 +482,7 @@ def main():
     veranstaltungen = lade_heimspiele(heute.year)
     print(f"Im Speicher: {len(einbrueche)} Einbruchsmeldungen, {len(beobachtungen)} Beobachtungen")
 
-    sende_push(topic, ("TEST: " if test else "") + "Wochenausblick Einbruchsrisiko",
+    sende_push(topic, ("TEST: " if test else "") + f"Wochenausblick Einbruchsrisiko {ORT_NAME}",
                wochenausblick(heute + timedelta(days=1), ferien, regen, einbrueche, beobachtungen,
                               veranstaltungen, seit),
                tags=["calendar"])
@@ -488,7 +491,7 @@ def main():
     if test:  # beim manuellen Test zusätzlich den heutigen Stand zeigen
         stufe, gruende, su = bewerte(heute, ferien, regen, einbrueche, beobachtungen,
                                      veranstaltungen, seit, jetzt)
-        sende_push(topic, f"TEST: {SYMBOL[stufe]} Einbruch-Ampel heute {stufe}",
+        sende_push(topic, f"TEST: {SYMBOL[stufe]} Einbruch-Ampel {ORT_NAME} heute {stufe}",
                    statusnachricht(stufe, gruende, su), tags=[])
         print(f"Heute: {stufe} – Teststatus gesendet")
 

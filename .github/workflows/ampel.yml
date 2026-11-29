@@ -13,7 +13,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Risiko berechnen
+      - name: Risiko berechnen (je Ort getrennt)
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-        run: python3 ampel.py "${{ github.event.schedule }}"
+          NTFY_TOPIC_LINDENALLEE: ${{ secrets.NTFY_TOPIC_LINDENALLEE }}
+        run: |
+          fehler=0
+          for ort in $(python3 -c "import json;print(' '.join(json.load(open('orte.json'))))"); do
+            echo "===== $ort ====="
+            ORT=$ort python3 ampel.py "${{ github.event.schedule }}" || fehler=1
+          done
+          exit $fehler
