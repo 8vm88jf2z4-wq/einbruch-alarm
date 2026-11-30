@@ -88,7 +88,14 @@
   "https://www.presseportal.de/blaulicht/pm/30127/6399576",
   "https://www.presseportal.de/blaulicht/pm/65857/6399752",
   "https://www.presseportal.de/blaulicht/pm/65857/6399786",
-  "https://www.presseportal.de/blaulicht/pm/30127/6400478"
+  "https://www.presseportal.de/blaulicht/pm/30127/6400478",
+  "https://www.presseportal.de/blaulicht/pm/30127/6400711",
+  "https://www.presseportal.de/blaulicht/pm/65857/6400704",
+  "https://www.presseportal.de/blaulicht/pm/65857/6400656",
+  "https://www.presseportal.de/blaulicht/pm/65857/6400655",
+  "https://www.presseportal.de/blaulicht/pm/65857/6400654",
+  "https://www.presseportal.de/blaulicht/pm/65857/6400652",
+  "https://www.presseportal.de/blaulicht/pm/65857/6400649"
  ],
  "heartbeat": "2026-11-27",
  "einbrueche": [
@@ -161,7 +168,14 @@
   "Kreispolizei Viersen": 0
  },
  "fingerabdruecke": [
-  "d151896eb4274e70"
+  "d151896eb4274e70",
+  "4ece54478d3511b2",
+  "0928e153f30625ec",
+  "2768e73d928e96b5",
+  "3a9f450ba3f660b7",
+  "b1453bf9ddc61c93",
+  "838cbc69c84a71df",
+  "d8f50b3c90371b70"
  ],
- "letzter_lauf": "2026-11-30T11:27+00:00"
+ "letzter_lauf": "2026-11-30T13:44+00:00"
 }
