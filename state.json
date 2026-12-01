@@ -97,7 +97,12 @@
   "https://www.presseportal.de/blaulicht/pm/65857/6400652",
   "https://www.presseportal.de/blaulicht/pm/65857/6400649",
   "https://www.presseportal.de/blaulicht/pm/65857/6400816",
-  "https://www.presseportal.de/blaulicht/pm/65857/6400796"
+  "https://www.presseportal.de/blaulicht/pm/65857/6400796",
+  "https://www.presseportal.de/blaulicht/pm/65857/6401425",
+  "https://www.presseportal.de/blaulicht/pm/65857/6401423",
+  "https://www.presseportal.de/blaulicht/pm/65857/6401419",
+  "https://www.presseportal.de/blaulicht/pm/65857/6401418",
+  "https://www.presseportal.de/blaulicht/pm/65857/6401415"
  ],
  "heartbeat": "2026-11-27",
  "einbrueche": [
@@ -160,6 +165,13 @@
    "lokal": false,
    "ort": "",
    "titel": "POL-VIE: Willich/Mönchengladbach: 2. Fortschreibung: Gemeinsame PM der Staatsanwaltschaft Krefeld und Polizei Mönchengla"
+  },
+  {
+   "datum": "2026-12-01",
+   "zeit": "2026-12-01T11:43+01:00",
+   "lokal": false,
+   "ort": "",
+   "titel": "POL-VIE: Nettetal-Breyell: Diebstahl aus Weihnachtsmarkthütte - Polizei sucht Zeuginnen und Zeugen"
   }
  ],
  "beobachtungen": [],
@@ -179,7 +191,12 @@
   "838cbc69c84a71df",
   "d8f50b3c90371b70",
   "aee6c3edf9518e86",
-  "c0bb28b9be34f034"
+  "c0bb28b9be34f034",
+  "fbf0721181dabfdf",
+  "c0634a48a55c59cd",
+  "ff0b490941cbb7d2",
+  "d8e847d3d1df6924",
+  "d527c8e28acba5b9"
  ],
- "letzter_lauf": "2026-12-01T10:54+00:00"
+ "letzter_lauf": "2026-12-01T13:25+00:00"
 }
