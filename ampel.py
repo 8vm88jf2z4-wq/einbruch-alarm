@@ -177,23 +177,27 @@ def lade_regen(von, tage):
 
 
 def lade_heimspiele(jahr):
-    """Heimspiele des eingestellten Vereins (Bundesliga) über die kostenlose OpenLigaDB."""
+    """Heimspiele des eingestellten Vereins über die kostenlose OpenLigaDB:
+    Bundesliga (bl1) und DFB-Pokal (dfb). Ein Wettbewerb, der nicht abrufbar ist,
+    wird übersprungen; die anderen zählen trotzdem."""
     spiele = {}
     if not ORT.get("heimspiele_verein"):
         return spiele
-    for saison in (jahr - 1, jahr):
-        try:
-            for m in hole_json(f"https://api.openligadb.de/getmatchdata/bl1/{saison}"):
-                heim = (m.get("team1") or {}).get("teamName", "")
-                if ORT.get("heimspiele_verein") and ORT["heimspiele_verein"] in heim.lower():
-                    tag = date.fromisoformat(m["matchDateTime"][:10])
-                    gast = (m.get("team2") or {}).get("shortName") or (m.get("team2") or {}).get("teamName", "")
-                    spiele[tag] = f"Heimspiel Borussia – {gast}"
-        except Exception as e:
-            print(f"Warnung: Spielplan {saison} nicht abrufbar: {e}")
-    print(f"Heimspiele Borussia: {len(spiele)} geladen")
+    for liga, wettbewerb in (("bl1", "Heimspiel"), ("dfb", "Pokal-Heimspiel")):
+        anzahl = 0
+        for saison in (jahr - 1, jahr):
+            try:
+                for m in hole_json(f"https://api.openligadb.de/getmatchdata/{liga}/{saison}"):
+                    heim = (m.get("team1") or {}).get("teamName", "")
+                    if ORT["heimspiele_verein"] in heim.lower():
+                        tag = date.fromisoformat(m["matchDateTime"][:10])
+                        gast = (m.get("team2") or {}).get("shortName") or (m.get("team2") or {}).get("teamName", "")
+                        spiele[tag] = f"{wettbewerb} Borussia – {gast}"
+                        anzahl += 1
+            except Exception as e:
+                print(f"Warnung: Spielplan {liga} {saison} nicht abrufbar: {e}")
+        print(f"{wettbewerb}e: {anzahl} geladen")
     return spiele
-
 
 def regional_trend(tag, einbrueche, seit):
     """Vergleicht Einbrüche der letzten 7 Tage mit dem Wochenschnitt davor.
