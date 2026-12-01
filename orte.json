@@ -1,7 +1,14 @@
 {
   "windberg": {
     "name": "Windberg",
-    "stadtteile": ["Windberg", "Großheide", "Grossheide", "Helenabrunn", "Venn", "Eicken"],
+    "stadtteile": [
+      "Windberg",
+      "Großheide",
+      "Grossheide",
+      "Helenabrunn",
+      "Venn",
+      "Eicken"
+    ],
     "feeds": {
       "Polizei Mönchengladbach": "https://www.presseportal.de/rss/dienststelle_30127.rss2",
       "Kreispolizei Viersen": "https://www.presseportal.de/rss/dienststelle_65857.rss2"
@@ -12,21 +19,58 @@
     "topic_secret": "NTFY_TOPIC",
     "formular_secret": "FORMULAR_CSV",
     "speicher": "state.json",
-    "meldungen": "meldungen.csv"
+    "meldungen": "meldungen.csv",
+    "lokale_termine": [
+      {
+        "name": "Schützenfest Windberg/Großheide",
+        "regel": {
+          "monat": 7,
+          "wochentag": "Fr",
+          "nr": 4
+        },
+        "tage": 4,
+        "quelle": "2025: 25.–28.7., 2026: 24.–27.7. (vierter Freitag im Juli bis Montag)",
+        "termine": {}
+      },
+      {
+        "name": "Schützenfest und Kirmes Venn",
+        "regel": {
+          "monat": 9,
+          "wochentag": "Fr",
+          "nr": 2
+        },
+        "tage": 4,
+        "quelle": "2025: 12.–15.9., seither September-Termin (zweiter Freitag im September bis Montag)",
+        "termine": {}
+      }
+    ]
   },
   "lindenallee": {
     "name": "Lindenallee Dülken",
-    "stadtteile": ["Dülken", "Duelken", "Schirick", "Bistard"],
+    "stadtteile": [
+      "Dülken",
+      "Duelken",
+      "Schirick",
+      "Bistard"
+    ],
     "feeds": {
       "Kreispolizei Viersen": "https://www.presseportal.de/rss/dienststelle_65857.rss2",
       "Polizei Mönchengladbach": "https://www.presseportal.de/rss/dienststelle_30127.rss2"
     },
-    "breite": 51.250,
+    "breite": 51.25,
     "laenge": 6.335,
     "heimspiele_verein": "gladbach",
     "topic_secret": "NTFY_TOPIC_LINDENALLEE",
     "formular_secret": "FORMULAR_CSV_LINDENALLEE",
     "speicher": "state_lindenallee.json",
-    "meldungen": "meldungen_lindenallee.csv"
+    "meldungen": "meldungen_lindenallee.csv",
+    "lokale_termine": [
+      {
+        "name": "Tulpensonntagszug Dülken",
+        "ostern_abstand": -49,
+        "tage": 1,
+        "quelle": "Sonntag vor Rosenmontag"
+      }
+    ]
   }
 }

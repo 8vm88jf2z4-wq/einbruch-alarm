@@ -37,10 +37,14 @@ PUNKTE = {
     "trend_hoch": 1,        # Einbrüche in MG/Viersen mind. 1,5-mal so viele wie üblich
     "trend_sehr_hoch": 2,   # Einbrüche in MG/Viersen mind. doppelt so viele wie üblich
     "veranstaltung": 1,     # Heimspiel Borussia oder eingetragene Großveranstaltung
+    "lokales_fest": 1,      # Schützenfest, Kirmes, Karnevalszug im Ort (orte.json: lokale_termine)
+    "brueckentag": 1,       # Werktag zwischen Feiertag und Wochenende
 }
 # Weitere Großveranstaltungen von Hand eintragen: date(Jahr, Monat, Tag): "Name"
 VERANSTALTUNGEN = {
-    # Beispiel: date(2026, 12, 12): "Weihnachtsmarkt",
+    # Gilt für alle Orte. Länderspiele Deutschland bei WM/EM hier eintragen, sobald der
+    # Spielplan feststeht (nächstes Turnier: EM 2028), z. B.:
+    # date(2028, 6, 14): "EM-Spiel Deutschland",
 }
 # Von Hand nachgetragene Meldungen (z. B. aus der WhatsApp-Gruppe) stehen in meldungen.csv:
 # eine Zeile pro Meldung: Datum;Art;Ort  (Art: einbruch = in unserer Nähe, 4 Punkte für 7 Tage;
@@ -130,6 +134,42 @@ def feiertage_nrw(jahr):
         date(jahr, 11, 1): "Allerheiligen", date(jahr, 12, 25): "1. Weihnachtstag",
         date(jahr, 12, 26): "2. Weihnachtstag",
     }
+
+
+def brueckentage(jahr):
+    """Montag vor einem Dienstag-Feiertag und Freitag nach einem Donnerstag-Feiertag
+    (z. B. nach Christi Himmelfahrt und Fronleichnam)."""
+    tage = {}
+    for tag, name in feiertage_nrw(jahr).items():
+        if tag.weekday() == 1:
+            tage[tag - timedelta(days=1)] = f"Brückentag ({name})"
+        elif tag.weekday() == 3:
+            tage[tag + timedelta(days=1)] = f"Brückentag ({name})"
+    return tage
+
+
+WOCHENTAG_NR = {"Mo": 0, "Di": 1, "Mi": 2, "Do": 3, "Fr": 4, "Sa": 5, "So": 6}
+
+
+def lokale_feste(jahr):
+    """Orts-Termine aus orte.json. Feste Termine (termine: {"2027": "2027-07-23"}) haben Vorrang,
+    sonst gilt die Regel (n-ter Wochentag im Monat oder Abstand zu Ostern)."""
+    feste = {}
+    for t in ORT.get("lokale_termine", []):
+        start = None
+        if str(jahr) in t.get("termine", {}):
+            start = date.fromisoformat(t["termine"][str(jahr)])
+        elif "regel" in t:
+            r = t["regel"]
+            erster = date(jahr, r["monat"], 1)
+            start = erster + timedelta(days=(WOCHENTAG_NR[r["wochentag"]] - erster.weekday()) % 7
+                                       + 7 * (r["nr"] - 1))
+        elif "ostern_abstand" in t:
+            start = ostersonntag(jahr) + timedelta(days=t["ostern_abstand"])
+        if start:
+            for i in range(t.get("tage", 1)):
+                feste[start + timedelta(days=i)] = t["name"]
+    return feste
 
 
 def besondere_abende(jahr):
@@ -320,6 +360,12 @@ def bewerte(tag, ferien, regen, einbrueche, beobachtungen=(), veranstaltungen=No
     anlass = besondere_abende(tag.year).get(tag)
     if anlass and anlass != feiertag:
         plus("anlass", anlass)
+    fest = lokale_feste(tag.year).get(tag)
+    if fest:
+        plus("lokales_fest", fest)
+    bruecke = brueckentage(tag.year).get(tag)
+    if bruecke and not feiertag:
+        plus("brueckentag", bruecke)
     if feiertag:
         plus("feiertag", feiertag)
     elif tag.weekday() < 5:
