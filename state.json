@@ -107,7 +107,10 @@
   "https://www.presseportal.de/blaulicht/pm/65857/6402254",
   "https://www.presseportal.de/blaulicht/pm/65857/6402252",
   "https://www.presseportal.de/blaulicht/pm/65857/6402250",
-  "https://www.presseportal.de/blaulicht/pm/65857/6402244"
+  "https://www.presseportal.de/blaulicht/pm/65857/6402244",
+  "https://www.presseportal.de/blaulicht/pm/30127/6402418",
+  "https://www.presseportal.de/blaulicht/pm/65857/6402417",
+  "https://www.presseportal.de/blaulicht/pm/65857/6402304"
  ],
  "heartbeat": "2026-11-27",
  "einbrueche": [
@@ -184,6 +187,13 @@
    "lokal": false,
    "ort": "",
    "titel": "POL-VIE: Nettetal- Breyell: Versuchter Einbruch in Einfamilienhaus"
+  },
+  {
+   "datum": "2026-12-02",
+   "zeit": "2026-12-02T14:41+01:00",
+   "lokal": false,
+   "ort": "",
+   "titel": "POL-VIE: Tönisvorst-St.Tönis: Einbruch in Wirtshaus - Zeuginnen und Zeugen gesucht!"
   }
  ],
  "beobachtungen": [],
@@ -213,7 +223,10 @@
   "563d742418cc13ba",
   "57081561a8785ec7",
   "7048ccad0b9e3602",
-  "d55de70f8b4506e6"
+  "d55de70f8b4506e6",
+  "e1cb41df261d32ea",
+  "5420887266f282e8",
+  "ec18965df439f752"
  ],
- "letzter_lauf": "2026-12-02T12:30+00:00"
+ "letzter_lauf": "2026-12-02T15:33+00:00"
 }
