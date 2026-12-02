@@ -103,7 +103,11 @@
   "https://www.presseportal.de/blaulicht/pm/65857/6401419",
   "https://www.presseportal.de/blaulicht/pm/65857/6401418",
   "https://www.presseportal.de/blaulicht/pm/65857/6401415",
-  "https://www.presseportal.de/blaulicht/pm/30127/6401684"
+  "https://www.presseportal.de/blaulicht/pm/30127/6401684",
+  "https://www.presseportal.de/blaulicht/pm/65857/6402254",
+  "https://www.presseportal.de/blaulicht/pm/65857/6402252",
+  "https://www.presseportal.de/blaulicht/pm/65857/6402250",
+  "https://www.presseportal.de/blaulicht/pm/65857/6402244"
  ],
  "heartbeat": "2026-11-27",
  "einbrueche": [
@@ -173,6 +177,13 @@
    "lokal": false,
    "ort": "",
    "titel": "POL-VIE: Nettetal-Breyell: Diebstahl aus Weihnachtsmarkthütte - Polizei sucht Zeuginnen und Zeugen"
+  },
+  {
+   "datum": "2026-12-02",
+   "zeit": "2026-12-02T12:36+01:00",
+   "lokal": false,
+   "ort": "",
+   "titel": "POL-VIE: Nettetal- Breyell: Versuchter Einbruch in Einfamilienhaus"
   }
  ],
  "beobachtungen": [],
@@ -198,7 +209,11 @@
   "ff0b490941cbb7d2",
   "d8e847d3d1df6924",
   "d527c8e28acba5b9",
-  "bbc71256e749c46e"
+  "bbc71256e749c46e",
+  "563d742418cc13ba",
+  "57081561a8785ec7",
+  "7048ccad0b9e3602",
+  "d55de70f8b4506e6"
  ],
- "letzter_lauf": "2026-12-02T09:52+00:00"
+ "letzter_lauf": "2026-12-02T12:30+00:00"
 }
