@@ -210,7 +210,7 @@
  ],
  "beobachtungen": [],
  "seit": "2026-11-21",
- "ampel_ereignisstufe": "KEINE",
+ "ampel_ereignisstufe": "ROT",
  "gesundheit": {
   "Polizei Mönchengladbach": 0,
   "Kreispolizei Viersen": 0
@@ -245,5 +245,5 @@
   "5c85c57981dfbec9",
   "9ea0c3543520567e"
  ],
- "letzter_lauf": "2026-12-03T20:19+00:00"
+ "letzter_lauf": "2026-12-03T22:07+00:00"
 }
