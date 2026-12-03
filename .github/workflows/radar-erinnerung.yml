@@ -1,0 +1,24 @@
+name: Radar-Erinnerung
+# Mittwochs eine Erinnerung nur an den Admin-Kanal: neues Polizei-Radar prüfen.
+# Die Radar-Seite selbst ist für automatische Abrufe gesperrt (Roboter-Abfrage),
+# deshalb nur Erinnerung mit Link – kein Abruf der Seite.
+on:
+  schedule:
+    - cron: "7 17 * * 3"     # Mittwoch 18:07 (Winter) / 19:07 (Sommer), GitHub startet oft später
+  workflow_dispatch:
+
+jobs:
+  erinnern:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Push an den Admin-Kanal
+        env:
+          ADMIN: ${{ secrets.NTFY_ADMIN_TOPIC }}
+        run: |
+          topic="${ADMIN:-windberg-admin-8763b95767}"
+          curl -s -o /dev/null -w "ntfy: HTTP %{http_code}\n" \
+            -H "Title: Neues Einbruchsradar prüfen" \
+            -H "Tags: mag" \
+            -H "Click: https://moenchengladbach.polizei.nrw/artikel/einbruchsradar-0" \
+            -d "Ist das Radar der letzten Woche online? Antippen, Screenshot machen und an Claude schicken. Ich trage es ein." \
+            "https://ntfy.sh/$topic"
