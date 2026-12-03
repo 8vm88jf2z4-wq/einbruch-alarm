@@ -20,5 +20,5 @@ jobs:
             -H "Title: Neues Einbruchsradar prüfen" \
             -H "Tags: mag" \
             -H "Click: https://moenchengladbach.polizei.nrw/artikel/einbruchsradar-0" \
-            -d "Ist das Radar der letzten Woche online? Antippen, Screenshot machen und an Claude schicken. Ich trage es ein." \
+            -d "Ist das Radar der letzten Woche online? Antippen, Screenshot machen und an Claude schicken." \
             "https://ntfy.sh/$topic"
