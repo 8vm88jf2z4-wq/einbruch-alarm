@@ -112,7 +112,10 @@
   "https://www.presseportal.de/blaulicht/pm/65857/6402417",
   "https://www.presseportal.de/blaulicht/pm/65857/6402304",
   "https://www.presseportal.de/blaulicht/pm/30127/6402620",
-  "https://www.presseportal.de/blaulicht/pm/30127/6403186"
+  "https://www.presseportal.de/blaulicht/pm/30127/6403186",
+  "https://www.presseportal.de/blaulicht/pm/30127/6403387",
+  "https://www.presseportal.de/blaulicht/pm/65857/6403435",
+  "https://www.presseportal.de/blaulicht/pm/65857/6403434"
  ],
  "heartbeat": "2026-11-27",
  "einbrueche": [
@@ -196,6 +199,13 @@
    "lokal": false,
    "ort": "",
    "titel": "POL-VIE: Tönisvorst-St.Tönis: Einbruch in Wirtshaus - Zeuginnen und Zeugen gesucht!"
+  },
+  {
+   "datum": "2026-12-03",
+   "zeit": "2026-12-03T16:13+01:00",
+   "lokal": false,
+   "ort": "",
+   "titel": "POL-VIE: Willich: Einbruch in Einfamilienhaus - Beute steht noch nicht fest"
   }
  ],
  "beobachtungen": [],
@@ -230,7 +240,10 @@
   "5420887266f282e8",
   "ec18965df439f752",
   "bf8093d6f36d5a44",
-  "a9869aa8875a0f13"
+  "a9869aa8875a0f13",
+  "51e4d1ef4a35ec23",
+  "5c85c57981dfbec9",
+  "9ea0c3543520567e"
  ],
- "letzter_lauf": "2026-12-03T14:42+00:00"
+ "letzter_lauf": "2026-12-03T17:23+00:00"
 }
