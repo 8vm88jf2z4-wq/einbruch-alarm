@@ -1,0 +1,11 @@
+name: Radar-Seite testen (temporär)
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -sL -A "Mozilla/5.0 (Einbruch-Ampel Nachbarschaft)" -o seite.html -w "HTTP %{http_code}\n" https://moenchengladbach.polizei.nrw/artikel/einbruchsradar-0
+          wc -c seite.html
+          grep -oiE "roboter|captcha|\.pdf[^\"]{0,10}|[0-9]{1,2}\.[0-9]{1,2}\.20[0-9]{2}|last-modified|article:modified_time[^>]{0,80}" seite.html | sort | uniq -c | head -40
+          curl -sIL -A "Mozilla/5.0" https://moenchengladbach.polizei.nrw/artikel/einbruchsradar-0 | grep -iE "^HTTP|last-modified|etag" || true
