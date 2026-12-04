@@ -116,7 +116,11 @@
   "https://www.presseportal.de/blaulicht/pm/30127/6403387",
   "https://www.presseportal.de/blaulicht/pm/65857/6403435",
   "https://www.presseportal.de/blaulicht/pm/65857/6403434",
-  "https://www.presseportal.de/blaulicht/pm/65857/6403545"
+  "https://www.presseportal.de/blaulicht/pm/65857/6403545",
+  "https://www.presseportal.de/blaulicht/pm/65857/6403835",
+  "https://www.presseportal.de/blaulicht/pm/65857/6403832",
+  "https://www.presseportal.de/blaulicht/pm/65857/6403829",
+  "https://www.presseportal.de/blaulicht/pm/65857/6403828"
  ],
  "heartbeat": "2026-12-04",
  "einbrueche": [
@@ -207,6 +211,13 @@
    "lokal": false,
    "ort": "",
    "titel": "POL-VIE: Willich: Einbruch in Einfamilienhaus - Beute steht noch nicht fest"
+  },
+  {
+   "datum": "2026-12-04",
+   "zeit": "2026-12-04T11:05+01:00",
+   "lokal": false,
+   "ort": "",
+   "titel": "POL-VIE: Nettetal-Breyell: Einbruch in Einfamilienhaus weiterer Einbruchsversuch in Wohnung"
   }
  ],
  "beobachtungen": [],
@@ -245,7 +256,11 @@
   "51e4d1ef4a35ec23",
   "5c85c57981dfbec9",
   "9ea0c3543520567e",
-  "839df887e58faf7c"
+  "839df887e58faf7c",
+  "e03bf4a9cf7da0c1",
+  "818da13de3115073",
+  "269b83a2b44664e2",
+  "83b7b13bda6e4a80"
  ],
- "letzter_lauf": "2026-12-04T09:34+00:00"
+ "letzter_lauf": "2026-12-04T11:18+00:00"
 }
