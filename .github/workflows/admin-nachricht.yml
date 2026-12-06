@@ -1,0 +1,24 @@
+name: Admin-Nachricht
+# Wird von Claudes monatlicher Termin-Pflege per workflow_dispatch gestartet,
+# weil dessen Arbeitsumgebung ntfy.sh nicht direkt erreicht. Geht nur an den Admin-Kanal.
+on:
+  workflow_dispatch:
+    inputs:
+      titel:
+        description: Titel
+        default: "Einbruch-Ampel: Termine geprüft"
+      text:
+        description: Nachricht
+        required: true
+
+jobs:
+  senden:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          ADMIN: ${{ secrets.NTFY_ADMIN_TOPIC }}
+          TITEL: ${{ inputs.titel }}
+          TEXT: ${{ inputs.text }}
+        run: |
+          topic="${ADMIN:-windberg-admin-8763b95767}"
+          curl -s -o /dev/null -w "ntfy: HTTP %{http_code}\n" -H "Title: $TITEL" -H "Tags: calendar" --data-binary "$TEXT" "https://ntfy.sh/$topic"
