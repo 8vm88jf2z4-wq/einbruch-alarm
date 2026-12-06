@@ -2,6 +2,7 @@ name: Risikoampel
 
 on:
   schedule:
+    - cron: "37 6 * * 0"    # sonntags 7:37 (Winter) / 8:37 (Sommer): Vorschau an den Admin-Kanal, kommt vor 12 Uhr an
     - cron: "37 14 * * 0"   # sonntags 16:37 Uhr Sommerzeit: Wochenausblick (kommt ca. 17–18 Uhr an)
     - cron: "37 15 * * 0"   # sonntags 16:37 Uhr Winterzeit: Wochenausblick (kommt ca. 17–18 Uhr an)
   workflow_dispatch:         # manueller Start = Testlauf: Wochenausblick + heutiger Stand

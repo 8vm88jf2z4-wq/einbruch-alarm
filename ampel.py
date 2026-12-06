@@ -319,6 +319,44 @@ def ereignis_gruende(tag, einbrueche, beobachtungen, jetzt=None):
     return gruende
 
 
+WOHN_WOERTER = ("einfamilienhaus", "mehrfamilienhaus", "zweifamilienhaus", "wohnhaus", "wohnung",
+                "doppelhaus", "doppelhaushälfte", "reihenhaus", "haus", "häuser", "wohnungseinbruch")
+NICHT_WOHN_WOERTER = ("hütte", "gaststätte", "wirtshaus", "restaurant", "lokal", "kiosk", "firma",
+                      "geschäft", "laden", "büro", "lager", "keller", "garage", "gartenlaube", "laube",
+                      "verein", "schule", "kita", "kindergarten", "kirche", "baustelle", "praxis",
+                      "supermarkt", "tankstelle", "werkstatt", "halle", "container", "imbiss")
+
+
+def wohnungseinbruch(e):
+    """Einbruch in Haus oder Wohnung? Manuelle Einträge (Polizei-Radar) sind immer Wohnungseinbrüche."""
+    titel = (e.get("titel") or "").lower()
+    if not titel:
+        return True
+    if any(w in titel for w in NICHT_WOHN_WOERTER):
+        return False
+    return any(w in titel for w in WOHN_WOERTER)
+
+
+def umland_orte(region, max_orte=3):
+    """Kurze Ortsnamen für den Text, z. B. 'Nettetal, Willich, St. Tönis'."""
+    namen = []
+    for e in region:
+        titel = e.get("titel") or ""
+        if titel:
+            teile = [t.strip() for t in titel.split(":")]
+            name = teile[1] if len(teile) > 2 else (e.get("ort") or "")
+        else:
+            name = (e.get("ort") or "").split("(")[0]
+        name = name.replace("St.Tönis", "St. Tönis").split("/")[0].strip()
+        if "-" in name and not name.startswith("St."):
+            stadt, teil = [x.strip() for x in name.split("-", 1)]
+            name = teil if stadt.lower() in ("tönisvorst", "mönchengladbach") else stadt
+        if name and name not in namen:
+            namen.append(name)
+    rest = len(namen) - max_orte
+    return ", ".join(namen[:max_orte]) + (f" u. a." if rest > 0 else "")
+
+
 def bewerte(tag, ferien, regen, einbrueche, beobachtungen=(), veranstaltungen=None, seit=None,
             jetzt=None):
     """Liefert (stufe, gruende, sonnenuntergang). Gründe: Ereignisse zuerst."""
@@ -329,15 +367,19 @@ def bewerte(tag, ferien, regen, einbrueche, beobachtungen=(), veranstaltungen=No
         punkte += PUNKTE[schluessel]
         gruende.append(text)
 
-    fenster = [e for e in einbrueche if 0 <= (tag - date.fromisoformat(e["datum"])).days <= 7]
+    # Für die Lage im Umland zählen nur Einbrüche in Häuser/Wohnungen (keine Hütten, Lokale, Firmen)
+    relevant = [e for e in einbrueche if e.get("lokal") or wohnungseinbruch(e)]
+    fenster = [e for e in relevant if 0 <= (tag - date.fromisoformat(e["datum"])).days <= 7]
     region = [e for e in fenster if not e.get("lokal")]
-    trend = regional_trend(tag, einbrueche, seit)
+    orte = umland_orte(region)
+    trend = regional_trend(tag, relevant, seit)
     if trend is None:  # noch zu wenig Daten: alte Regel
         if len(region) >= 3:
-            plus("einbrueche_stadt", f"{len(region)} Einbruchsmeldungen in der Region")
+            plus("einbrueche_stadt", f"erhöhte Einbruchslage im Umland ({orte})")
     else:
         faktor, aktuell, ueblich = trend
-        text = f"mehr Einbrüche in MG/Viersen als üblich ({aktuell} statt ca. {ueblich:.0f} pro Woche)"
+        text = (f"mehr Wohnungseinbrüche im Umland als üblich ({aktuell} statt ca. {ueblich:.0f} "
+                f"pro Woche: {orte})")
         if faktor >= 2 and aktuell >= 4:
             plus("trend_sehr_hoch", text)
         elif faktor >= 1.5 and aktuell >= 3:
@@ -494,6 +536,20 @@ def pruefe_lebenszeichen(status, jetzt):
             print(f"Warnung: Störungsmeldung nicht gesendet: {ex}")
 
 
+def status_vorschau(status, heute):
+    """Sonntagmorgen: der Wochenausblick, wie er nach heutigem Stand abends an die Gruppe geht,
+    vorab nur an den Admin-Kanal, damit noch korrigiert werden kann."""
+    ferien = lade_schulferien(heute, heute + timedelta(days=8))
+    regen = lade_regen(heute, 8)
+    einbrueche, beobachtungen = lade_ereignisse(status)
+    text = wochenausblick(heute + timedelta(days=1), ferien, regen, einbrueche, beobachtungen,
+                          lade_heimspiele(heute.year), status.get("seit"))
+    text += ("\n\n— Vorschau nur für dich. Geht heute ca. 17 Uhr an die Gruppe; "
+             "neue Meldungen und Wetter können sich bis dahin noch ändern.")
+    sende_push(ADMIN_TOPIC, f"VORSCHAU Wochenausblick {ORT_NAME}", text, tags=["eyes"])
+    print("Vorschau an den Admin-Kanal gesendet")
+
+
 def main():
     topic = kanal()
     print(f"Ort: {ORT_NAME}")
@@ -516,6 +572,10 @@ def main():
     # Mit den üblichen GitHub-Verspätungen (30–90 Min.) kommt der Ausblick ca. 17–18 Uhr an.
     # Entschieden wird nach dem geplanten Start, nicht nach der tatsächlichen Startzeit,
     # damit verspätete Läufe bei GitHub keinen doppelten Ausblick erzeugen.
+    vorschau = sonntag and int(modus.split()[1]) < 12   # früher Sonntagsstart = Vorschau für den Admin
+    if vorschau:
+        status_vorschau(status, heute)
+        return
     if sonntag:
         geplante_stunde = int(modus.split()[1])
         versatz = int(jetzt.utcoffset().total_seconds() // 3600)
