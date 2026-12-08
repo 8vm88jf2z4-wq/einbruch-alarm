@@ -130,7 +130,10 @@
   "https://www.presseportal.de/blaulicht/pm/65857/6405332",
   "https://www.presseportal.de/blaulicht/pm/65857/6405515",
   "https://www.presseportal.de/blaulicht/pm/65857/6405514",
-  "https://www.presseportal.de/blaulicht/pm/65857/6405512"
+  "https://www.presseportal.de/blaulicht/pm/65857/6405512",
+  "https://www.presseportal.de/blaulicht/pm/65857/6406280",
+  "https://www.presseportal.de/blaulicht/pm/65857/6406266",
+  "https://www.presseportal.de/blaulicht/pm/65857/6406264"
  ],
  "heartbeat": "2026-12-04",
  "einbrueche": [
@@ -228,6 +231,13 @@
    "lokal": false,
    "ort": "",
    "titel": "POL-VIE: Nettetal-Breyell: Einbruch in Einfamilienhaus weiterer Einbruchsversuch in Wohnung"
+  },
+  {
+   "datum": "2026-12-08",
+   "zeit": "2026-12-08T15:16+01:00",
+   "lokal": false,
+   "ort": "",
+   "titel": "POL-VIE: Viersen-Süchteln: Einbruch in Schule- Polizei sucht Zeuginnen und Zeugen"
   }
  ],
  "beobachtungen": [],
@@ -280,7 +290,10 @@
   "6e48ae4a30670368",
   "6f0987ddaac6b575",
   "f4faadc28492e3e7",
-  "f01a70d6688ca271"
+  "f01a70d6688ca271",
+  "eee0a8cbbb5b5ac4",
+  "fed1fbd3b564be4d",
+  "bd52f44c7cffbeb4"
  ],
- "letzter_lauf": "2026-12-08T13:43+00:00"
+ "letzter_lauf": "2026-12-08T15:24+00:00"
 }
