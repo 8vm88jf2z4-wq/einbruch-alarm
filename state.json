@@ -137,7 +137,13 @@
   "https://www.presseportal.de/blaulicht/pm/30127/6407007",
   "https://www.presseportal.de/blaulicht/pm/65857/6407059",
   "https://www.presseportal.de/blaulicht/pm/65857/6407056",
-  "https://www.presseportal.de/blaulicht/pm/30127/6407303"
+  "https://www.presseportal.de/blaulicht/pm/30127/6407303",
+  "https://www.presseportal.de/blaulicht/pm/30127/6407862",
+  "https://www.presseportal.de/blaulicht/pm/65857/6407887",
+  "https://www.presseportal.de/blaulicht/pm/65857/6407878",
+  "https://www.presseportal.de/blaulicht/pm/65857/6407876",
+  "https://www.presseportal.de/blaulicht/pm/65857/6407874",
+  "https://www.presseportal.de/blaulicht/pm/65857/6407873"
  ],
  "heartbeat": "2026-12-04",
  "einbrueche": [
@@ -242,6 +248,13 @@
    "lokal": false,
    "ort": "",
    "titel": "POL-VIE: Viersen-Süchteln: Einbruch in Schule- Polizei sucht Zeuginnen und Zeugen"
+  },
+  {
+   "datum": "2026-12-10",
+   "zeit": "2026-12-10T15:18+01:00",
+   "lokal": false,
+   "ort": "",
+   "titel": "POL-VIE: Kempen-St. Hubert: Einbruch in Einfamilienhaus - Polizei sucht Zeuginnen und Zeugen"
   }
  ],
  "beobachtungen": [],
@@ -301,7 +314,13 @@
   "c40ef4c39b113d66",
   "07e5b72cfa95f162",
   "84f5c8d07f5b5e11",
-  "e5f7dd5c82fdbfed"
+  "e5f7dd5c82fdbfed",
+  "eb0e09a8761a7b6e",
+  "8045839217286067",
+  "a2c19118145ca627",
+  "c5658632e3f68d89",
+  "3f703bffff5662ec",
+  "25215acb824cfe35"
  ],
- "letzter_lauf": "2026-12-10T12:52+00:00"
+ "letzter_lauf": "2026-12-10T15:09+00:00"
 }
