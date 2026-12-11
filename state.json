@@ -146,7 +146,10 @@
   "https://www.presseportal.de/blaulicht/pm/65857/6407873",
   "https://www.presseportal.de/blaulicht/pm/65857/6408067",
   "https://www.presseportal.de/blaulicht/pm/30127/6408379",
-  "https://www.presseportal.de/blaulicht/pm/30127/6408563"
+  "https://www.presseportal.de/blaulicht/pm/30127/6408563",
+  "https://www.presseportal.de/blaulicht/pm/65857/6408644",
+  "https://www.presseportal.de/blaulicht/pm/65857/6408642",
+  "https://www.presseportal.de/blaulicht/pm/65857/6408641"
  ],
  "heartbeat": "2026-12-11",
  "einbrueche": [
@@ -265,6 +268,13 @@
    "lokal": false,
    "ort": "",
    "titel": "POL-MG: Wohnungseinbrüche im Stadtgebiet"
+  },
+  {
+   "datum": "2026-12-11",
+   "zeit": "2026-12-11T13:38+01:00",
+   "lokal": false,
+   "ort": "",
+   "titel": "POL-VIE: Nettetal-Breyell: Einbruch in Lagerhalle - Zeuginnen und Zeugen gesucht"
   }
  ],
  "beobachtungen": [],
@@ -333,7 +343,10 @@
   "25215acb824cfe35",
   "d6a6192fa3808ad4",
   "26241143474d7719",
-  "d1d907119c5b1abb"
+  "d1d907119c5b1abb",
+  "b3efd769e81ecf8c",
+  "fb80d9ec148d5f07",
+  "7f6f990f40fdfe00"
  ],
- "letzter_lauf": "2026-12-11T12:45+00:00"
+ "letzter_lauf": "2026-12-11T15:00+00:00"
 }
