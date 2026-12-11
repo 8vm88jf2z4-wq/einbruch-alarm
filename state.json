@@ -145,7 +145,8 @@
   "https://www.presseportal.de/blaulicht/pm/65857/6407874",
   "https://www.presseportal.de/blaulicht/pm/65857/6407873",
   "https://www.presseportal.de/blaulicht/pm/65857/6408067",
-  "https://www.presseportal.de/blaulicht/pm/30127/6408379"
+  "https://www.presseportal.de/blaulicht/pm/30127/6408379",
+  "https://www.presseportal.de/blaulicht/pm/30127/6408563"
  ],
  "heartbeat": "2026-12-11",
  "einbrueche": [
@@ -257,6 +258,13 @@
    "lokal": false,
    "ort": "",
    "titel": "POL-VIE: Kempen-St. Hubert: Einbruch in Einfamilienhaus - Polizei sucht Zeuginnen und Zeugen"
+  },
+  {
+   "datum": "2026-12-11",
+   "zeit": "2026-12-11T12:36+01:00",
+   "lokal": false,
+   "ort": "",
+   "titel": "POL-MG: Wohnungseinbrüche im Stadtgebiet"
   }
  ],
  "beobachtungen": [],
@@ -324,7 +332,8 @@
   "3f703bffff5662ec",
   "25215acb824cfe35",
   "d6a6192fa3808ad4",
-  "26241143474d7719"
+  "26241143474d7719",
+  "d1d907119c5b1abb"
  ],
- "letzter_lauf": "2026-12-11T10:58+00:00"
+ "letzter_lauf": "2026-12-11T12:45+00:00"
 }
