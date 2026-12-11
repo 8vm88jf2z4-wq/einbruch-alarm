@@ -8,6 +8,7 @@ import hashlib
 import io
 import json
 import os
+import html
 import re
 import sys
 import urllib.request
@@ -94,6 +95,31 @@ def hole_feed(url):
     req = urllib.request.Request(url, headers={"User-Agent": "Einbruch-Alarm-Windberg/1.0"})
     with urllib.request.urlopen(req, timeout=30) as r:
         return r.read()
+
+
+def volltext(link, titel):
+    """Ganzer Meldungstext von der Presseportal-Seite. Der RSS-Feed liefert nur den Anfang,
+    Stadtteile stehen oft weiter unten (z. B. Sammelmeldungen mit fünf Tatorten).
+    Nur der Bereich zwischen Titel und Fußzeile zählt, damit Seitenleisten mit anderen
+    Meldungen keine falschen Treffer erzeugen. Liefert '' bei Fehlern."""
+    if not link.startswith("https://www.presseportal.de/"):
+        return ""
+    try:
+        roh = hole_feed(link).decode("utf-8", "replace")
+    except Exception as e:
+        print(f"Warnung: Volltext nicht abrufbar ({e}): {link}")
+        return ""
+    roh = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", roh)
+    text = html.unescape(re.sub(r"<[^>]+>", " ", roh))
+    text = re.sub(r"\s+", " ", text)
+    kurz = titel.split(":", 1)[-1].strip()[:40]
+    start = text.find(kurz) if kurz else -1
+    ende = min([i for i in (text.find("Rückfragen bitte an", max(start, 0)),
+                            text.find("Original-Content von", max(start, 0))) if i > 0] or [-1])
+    if start < 0 or ende <= start:
+        print(f"Warnung: Volltext nicht erkannt: {link}")
+        return ""
+    return text[start:ende]
 
 
 def lies_meldungen(xml_bytes):
@@ -235,6 +261,15 @@ def main():
             ist_einbruch = (any(w in gesamt for w in ("einbruch", "eingebrochen", "einbrecher", "einbrüche"))
                             and ist_tat(gesamt) and not folgemeldung)
             fund = STADTTEIL_RE.search(m["titel"] + " " + m["text"])
+            if not fund and not folgemeldung and any(w in gesamt for w in RELEVANTE_WOERTER):
+                # Feed-Text ist gekürzt: bei relevanten Meldungen den ganzen Text prüfen
+                ganz = volltext(m["link"], m["titel"])
+                if ganz:
+                    m["text"] = ganz
+                    gesamt = (m["titel"] + " " + ganz).lower()
+                    fund = STADTTEIL_RE.search(m["titel"] + " " + ganz)
+                    if fund:
+                        print(f"Stadtteil erst im Volltext gefunden: {m['titel']}")
             ort = next(s for s in STADTTEILE if s.lower() == fund.group(1).lower()) if fund else ""
             if ist_einbruch:  # für die Risikoampel merken
                 status["einbrueche"].append({"datum": m["datum"], "zeit": m["zeit"], "lokal": bool(fund),
