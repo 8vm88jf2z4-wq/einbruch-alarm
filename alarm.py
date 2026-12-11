@@ -113,9 +113,10 @@ def volltext(link, titel):
     text = html.unescape(re.sub(r"<[^>]+>", " ", roh))
     text = re.sub(r"\s+", " ", text)
     kurz = titel.split(":", 1)[-1].strip()[:40]
-    start = text.find(kurz) if kurz else -1
-    ende = min([i for i in (text.find("Rückfragen bitte an", max(start, 0)),
-                            text.find("Original-Content von", max(start, 0))) if i > 0] or [-1])
+    marken = [i for i in (text.find(m) for m in ("Rückfragen von Journalisten", "Rückfragen bitte an",
+                                                  "Original-Content von")) if i > 0]
+    ende = min(marken) if marken else -1
+    start = text.rfind(kurz, 0, ende) if kurz and ende > 0 else -1  # Überschrift direkt vor dem Text
     if start < 0 or ende <= start:
         print(f"Warnung: Volltext nicht erkannt: {link}")
         return ""
