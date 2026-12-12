@@ -10,6 +10,9 @@ on:
       text:
         description: Nachricht
         required: true
+      prioritaet:
+        description: Priorität 1-5 (5 = dringend, wie Rot-Warnungen)
+        default: "3"
 
 jobs:
   senden:
@@ -19,6 +22,7 @@ jobs:
           ADMIN: ${{ secrets.NTFY_ADMIN_TOPIC }}
           TITEL: ${{ inputs.titel }}
           TEXT: ${{ inputs.text }}
+          PRIO: ${{ inputs.prioritaet }}
         run: |
           topic="${ADMIN:-windberg-admin-8763b95767}"
-          curl -s -o /dev/null -w "ntfy: HTTP %{http_code}\n" -H "Title: $TITEL" -H "Tags: calendar" --data-binary "$TEXT" "https://ntfy.sh/$topic"
+          curl -s -o /dev/null -w "ntfy: HTTP %{http_code}\n" -H "Title: $TITEL" -H "Tags: calendar" -H "Priority: ${PRIO:-3}" --data-binary "$TEXT" "https://ntfy.sh/$topic"
