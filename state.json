@@ -149,7 +149,8 @@
   "https://www.presseportal.de/blaulicht/pm/30127/6408563",
   "https://www.presseportal.de/blaulicht/pm/65857/6408644",
   "https://www.presseportal.de/blaulicht/pm/65857/6408642",
-  "https://www.presseportal.de/blaulicht/pm/65857/6408641"
+  "https://www.presseportal.de/blaulicht/pm/65857/6408641",
+  "https://www.presseportal.de/blaulicht/pm/30127/6409028"
  ],
  "heartbeat": "2026-12-11",
  "einbrueche": [
@@ -345,9 +346,10 @@
   "d1d907119c5b1abb",
   "b3efd769e81ecf8c",
   "fb80d9ec148d5f07",
-  "7f6f990f40fdfe00"
+  "7f6f990f40fdfe00",
+  "8f188be51f5920c4"
  ],
- "letzter_lauf": "2026-12-12T19:36+00:00",
+ "letzter_lauf": "2026-12-12T21:29+00:00",
  "gemeldete_einbrueche": [
   "2026-12-06|Großheide/Windberg (Polizei-Radar KW49, Tag unbekannt)|",
   "2026-12-10|Windberg|POL-MG: Wohnungseinbrüche im Stadtgebiet"
