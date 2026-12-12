@@ -494,23 +494,67 @@ def lade_ereignisse(status):
     return einbrueche, beobachtungen
 
 
+def ereignis_schluessel(e):
+    return f"{e['datum']}|{e.get('ort', '')}|{e.get('titel', '')}"
+
+
+def kurzausblick(heute, einbrueche, beobachtungen, status):
+    """Die nächsten 7 Tage ab heute, wie im Wochenausblick, aber ohne Kopfzeile.
+    Fehlen Wetter/Ferien/Spiele (Abruf gescheitert), wird ohne sie gerechnet."""
+    def versuch(f, *a):
+        try:
+            return f(*a)
+        except Exception as ex:
+            print(f"Warnung: {f.__name__} für den Kurzausblick nicht geladen: {ex}")
+            return {} if f is not lade_schulferien else set()
+    ferien = versuch(lade_schulferien, heute, heute + timedelta(days=8))
+    regen = versuch(lade_regen, heute, 8)
+    spiele = versuch(lade_heimspiele, heute.year)
+    zeilen = []
+    for i in range(7):
+        tag = heute + timedelta(days=i)
+        stufe, gruende, _ = bewerte(tag, ferien, regen, einbrueche, beobachtungen, spiele, status.get("seit"))
+        zeile = f"{SYMBOL[stufe]} {WOCHENTAGE[tag.weekday()]} {tag:%d.%m.}"
+        if stufe == "GRÜN":
+            pass
+        elif stufe in ("ROT", "GELB-ROT"):
+            zeile += ": Einbruch in der Nähe" if stufe == "ROT" else ": verdächtige Beobachtung"
+        else:
+            zeile += ": " + ", ".join(gruende)
+        zeilen.append(zeile)
+    return "\n".join(zeilen)
+
+
 def pruefe_wechsel(topic, status, jetzt):
-    """Läuft stündlich nach alarm.py. Meldet nur, wenn die Ampel durch ein neues
-    Ereignis auf Gelb-Rot oder Rot steigt. Speichert die Ereignisstufe in state.json."""
+    """Läuft stündlich nach alarm.py. Meldet, wenn die Ampel durch ein neues Ereignis auf
+    Gelb-Rot oder Rot steigt, und außerdem jeden neuen Einbruch in der Nähe, auch wenn die
+    Ampel schon rot ist. Jede Warnung enthält die nächsten 7 Tage, damit man sieht, wie lange
+    es rot bleibt. Speichert Ereignisstufe und gemeldete Einbrüche in state.json."""
     heute = jetzt.date()
     einbrueche, beobachtungen = lade_ereignisse(status)
     neu = ereignis_stufe(heute, einbrueche, beobachtungen) or "KEINE"
     alt = status.get("ampel_ereignisstufe")
     rang = lambda s: RANG.get(s, 0)
     print(f"Ereignisstufe: vorher {alt}, jetzt {neu}")
+    nah, _ = aktive_ereignisse(heute, einbrueche, beobachtungen)
+    gemeldet = status.get("gemeldete_einbrueche")
+    neue_einbrueche = [] if gemeldet is None else [e for e in nah if ereignis_schluessel(e) not in gemeldet]
+    titel = None
     if alt is not None and neu != "KEINE" and rang(neu) > rang(alt):
+        titel = f"{SYMBOL[neu]} Einbruch-Ampel {ORT_NAME} jetzt {neu}"
+    elif alt is not None and neue_einbrueche:
+        ort = neue_einbrueche[0].get("ort")
+        wo = f"in {ort}" if ort else f"in der Nähe ({ORT_NAME})"
+        titel = f"{SYMBOL['ROT']} Neuer Einbruch {wo} – Ampel bleibt ROT"
+    if titel:
         gruende = ereignis_gruende(heute, einbrueche, beobachtungen, jetzt)
-        su = sonnenuntergang(heute)
-        sende_push(topic, f"{SYMBOL[neu]} Einbruch-Ampel {ORT_NAME} jetzt {neu}",
-                   statusnachricht(neu, gruende, su), dringend=(neu == "ROT"),
-                   tags=["rotating_light"])
-        print(f"Wechsel auf {neu} gemeldet")
+        text = statusnachricht(neu, gruende, sonnenuntergang(heute))
+        text += "\n\nDie nächsten 7 Tage:\n" + kurzausblick(heute, einbrueche, beobachtungen, status)
+        sende_push(topic, titel, text, dringend=(neu == "ROT"), tags=["rotating_light"])
+        print(f"Gemeldet: {titel}")
     status["ampel_ereignisstufe"] = neu
+    # Gemeldete Einbrüche merken (nur die noch aktiven, damit die Liste klein bleibt)
+    status["gemeldete_einbrueche"] = sorted({ereignis_schluessel(e) for e in nah})
     with open(STATE_FILE, "w", encoding="utf-8") as f:
         json.dump(status, f, ensure_ascii=False, indent=1)
 
