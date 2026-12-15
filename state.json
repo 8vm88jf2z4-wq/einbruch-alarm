@@ -159,7 +159,11 @@
   "https://www.presseportal.de/blaulicht/pm/65857/6409857",
   "https://www.presseportal.de/blaulicht/pm/65857/6409853",
   "https://www.presseportal.de/blaulicht/pm/65857/6409848",
-  "https://www.presseportal.de/blaulicht/pm/30127/6410145"
+  "https://www.presseportal.de/blaulicht/pm/30127/6410145",
+  "https://www.presseportal.de/blaulicht/pm/30127/6410924",
+  "https://www.presseportal.de/blaulicht/pm/30127/6410904",
+  "https://www.presseportal.de/blaulicht/pm/30127/6410850",
+  "https://www.presseportal.de/blaulicht/pm/65857/6410972"
  ],
  "heartbeat": "2026-12-11",
  "einbrueche": [
@@ -291,6 +295,20 @@
    "lokal": false,
    "ort": "",
    "titel": "POL-VIE: Tönisvorst/Brüggen: Wohnungseinbrecher stehlen Schmuck"
+  },
+  {
+   "datum": "2026-12-15",
+   "zeit": "2026-12-15T13:59+01:00",
+   "lokal": false,
+   "ort": "",
+   "titel": "POL-MG: Gemeinsame Pressemitteilung der Staatsanwaltschaft Mönchengladbach und der Polizei Mönchengladbach: Mordkommissi"
+  },
+  {
+   "datum": "2026-12-15",
+   "zeit": "2026-12-15T14:32+01:00",
+   "lokal": false,
+   "ort": "",
+   "titel": "POL-VIE: Viersen/Mönchengladbach: Gemeinsame Pressemitteilung der Staatsanwaltschaft Mönchengladbach und der Polizei Mön"
   }
  ],
  "beobachtungen": [],
@@ -372,9 +390,13 @@
   "75a9ee3b45a215fd",
   "2ebe284c3958325e",
   "e89f4e2ae7db0fde",
-  "6a1e07aa17495350"
+  "6a1e07aa17495350",
+  "a2859ed760a78bcd",
+  "e312c81d5bae1492",
+  "e80b0a3893e84287",
+  "81856f22a4165f79"
  ],
- "letzter_lauf": "2026-12-15T11:55+00:00",
+ "letzter_lauf": "2026-12-15T14:04+00:00",
  "gemeldete_einbrueche": [
   "2026-12-10|Windberg|POL-MG: Wohnungseinbrüche im Stadtgebiet"
  ]
