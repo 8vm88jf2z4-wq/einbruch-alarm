@@ -163,7 +163,9 @@
   "https://www.presseportal.de/blaulicht/pm/30127/6410924",
   "https://www.presseportal.de/blaulicht/pm/30127/6410904",
   "https://www.presseportal.de/blaulicht/pm/30127/6410850",
-  "https://www.presseportal.de/blaulicht/pm/65857/6410972"
+  "https://www.presseportal.de/blaulicht/pm/65857/6410972",
+  "https://www.presseportal.de/blaulicht/pm/65857/6410989",
+  "https://www.presseportal.de/blaulicht/pm/65857/6410987"
  ],
  "heartbeat": "2026-12-11",
  "einbrueche": [
@@ -309,6 +311,20 @@
    "lokal": false,
    "ort": "",
    "titel": "POL-VIE: Viersen/Mönchengladbach: Gemeinsame Pressemitteilung der Staatsanwaltschaft Mönchengladbach und der Polizei Mön"
+  },
+  {
+   "datum": "2026-12-15",
+   "zeit": "2026-12-15T14:44+01:00",
+   "lokal": false,
+   "ort": "",
+   "titel": "POL-VIE: Viersen-Rahser: Kioskeinbrecher stehlen Bargeld und Zigaretten"
+  },
+  {
+   "datum": "2026-12-15",
+   "zeit": "2026-12-15T14:43+01:00",
+   "lokal": false,
+   "ort": "",
+   "titel": "POL-VIE: Willich-Anrath: Aufmerksamer Nachbar vertreibt Einbrecher"
   }
  ],
  "beobachtungen": [],
@@ -394,9 +410,11 @@
   "a2859ed760a78bcd",
   "e312c81d5bae1492",
   "e80b0a3893e84287",
-  "81856f22a4165f79"
+  "81856f22a4165f79",
+  "c8d3f3811915c909",
+  "8a743025063ddd75"
  ],
- "letzter_lauf": "2026-12-15T14:04+00:00",
+ "letzter_lauf": "2026-12-15T15:55+00:00",
  "gemeldete_einbrueche": [
   "2026-12-10|Windberg|POL-MG: Wohnungseinbrüche im Stadtgebiet"
  ]
