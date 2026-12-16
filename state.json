@@ -166,7 +166,9 @@
   "https://www.presseportal.de/blaulicht/pm/65857/6410972",
   "https://www.presseportal.de/blaulicht/pm/65857/6410989",
   "https://www.presseportal.de/blaulicht/pm/65857/6410987",
-  "https://www.presseportal.de/blaulicht/pm/30127/6411116"
+  "https://www.presseportal.de/blaulicht/pm/30127/6411116",
+  "https://www.presseportal.de/blaulicht/pm/65857/6411444",
+  "https://www.presseportal.de/blaulicht/pm/65857/6411442"
  ],
  "heartbeat": "2026-12-11",
  "einbrueche": [
@@ -414,9 +416,11 @@
   "81856f22a4165f79",
   "c8d3f3811915c909",
   "8a743025063ddd75",
-  "3ce68555c810e481"
+  "3ce68555c810e481",
+  "71dab9f47c08f78e",
+  "9433cdc44de649ee"
  ],
- "letzter_lauf": "2026-12-16T10:08+00:00",
+ "letzter_lauf": "2026-12-16T11:05+00:00",
  "gemeldete_einbrueche": [
   "2026-12-10|Windberg|POL-MG: Wohnungseinbrüche im Stadtgebiet"
  ]
