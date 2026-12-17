@@ -344,7 +344,7 @@
  ],
  "beobachtungen": [],
  "seit": "2026-11-21",
- "ampel_ereignisstufe": "ROT",
+ "ampel_ereignisstufe": "KEINE",
  "gesundheit": {
   "Polizei Mönchengladbach": 0,
   "Kreispolizei Viersen": 0
@@ -437,8 +437,6 @@
   "035030e1602ee793",
   "85782d22c2c4f60a"
  ],
- "letzter_lauf": "2026-12-17T22:49+00:00",
- "gemeldete_einbrueche": [
-  "2026-12-10|Windberg|POL-MG: Wohnungseinbrüche im Stadtgebiet"
- ]
+ "letzter_lauf": "2026-12-17T23:47+00:00",
+ "gemeldete_einbrueche": []
 }
