@@ -171,7 +171,8 @@
   "https://www.presseportal.de/blaulicht/pm/65857/6411442",
   "https://www.presseportal.de/blaulicht/pm/30127/6411696",
   "https://www.presseportal.de/blaulicht/pm/30127/6411628",
-  "https://www.presseportal.de/blaulicht/pm/30127/6411792"
+  "https://www.presseportal.de/blaulicht/pm/30127/6411792",
+  "https://www.presseportal.de/blaulicht/pm/65857/6412488"
  ],
  "heartbeat": "2026-12-11",
  "einbrueche": [
@@ -331,6 +332,13 @@
    "lokal": false,
    "ort": "",
    "titel": "POL-VIE: Willich-Anrath: Aufmerksamer Nachbar vertreibt Einbrecher"
+  },
+  {
+   "datum": "2026-12-17",
+   "zeit": "2026-12-17T13:47+01:00",
+   "lokal": false,
+   "ort": "",
+   "titel": "POL-VIE: Tönisvorst-St. Tönis: Einbruch in Tankstelle - Zeuginnen und Zeugen gesucht"
   }
  ],
  "beobachtungen": [],
@@ -424,9 +432,10 @@
   "9433cdc44de649ee",
   "c9cba7b721c4009f",
   "283aecbf001ae393",
-  "cbcf8bad44b67191"
+  "cbcf8bad44b67191",
+  "035030e1602ee793"
  ],
- "letzter_lauf": "2026-12-17T11:55+00:00",
+ "letzter_lauf": "2026-12-17T13:19+00:00",
  "gemeldete_einbrueche": [
   "2026-12-10|Windberg|POL-MG: Wohnungseinbrüche im Stadtgebiet"
  ]
