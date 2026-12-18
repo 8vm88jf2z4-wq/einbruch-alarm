@@ -175,7 +175,7 @@
   "https://www.presseportal.de/blaulicht/pm/65857/6412488",
   "https://www.presseportal.de/blaulicht/pm/30127/6412500"
  ],
- "heartbeat": "2026-12-11",
+ "heartbeat": "2026-12-18",
  "einbrueche": [
   {
    "datum": "2026-11-20",
@@ -437,6 +437,6 @@
   "035030e1602ee793",
   "85782d22c2c4f60a"
  ],
- "letzter_lauf": "2026-12-17T23:47+00:00",
+ "letzter_lauf": "2026-12-18T01:20+00:00",
  "gemeldete_einbrueche": []
 }
