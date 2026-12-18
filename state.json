@@ -176,7 +176,9 @@
   "https://www.presseportal.de/blaulicht/pm/30127/6412500",
   "https://www.presseportal.de/blaulicht/pm/30127/6412715",
   "https://www.presseportal.de/blaulicht/pm/65857/6412923",
-  "https://www.presseportal.de/blaulicht/pm/30127/6413162"
+  "https://www.presseportal.de/blaulicht/pm/30127/6413162",
+  "https://www.presseportal.de/blaulicht/pm/30127/6413351",
+  "https://www.presseportal.de/blaulicht/pm/65857/6413344"
  ],
  "heartbeat": "2026-12-18",
  "einbrueche": [
@@ -343,6 +345,13 @@
    "lokal": false,
    "ort": "",
    "titel": "POL-VIE: Tönisvorst-St. Tönis: Einbruch in Tankstelle - Zeuginnen und Zeugen gesucht"
+  },
+  {
+   "datum": "2026-12-18",
+   "zeit": "2026-12-18T15:04+01:00",
+   "lokal": false,
+   "ort": "",
+   "titel": "POL-VIE: Viersen-Dülken: Polizei erwischt Einbrecher auf frischer Tat"
   }
  ],
  "beobachtungen": [],
@@ -441,8 +450,10 @@
   "85782d22c2c4f60a",
   "a6586a44762fc808",
   "0b1169f224859754",
-  "e432fb91a4159de7"
+  "e432fb91a4159de7",
+  "bc11425715c81378",
+  "f25554872277f83d"
  ],
- "letzter_lauf": "2026-12-18T14:05+00:00",
+ "letzter_lauf": "2026-12-18T14:59+00:00",
  "gemeldete_einbrueche": []
 }
