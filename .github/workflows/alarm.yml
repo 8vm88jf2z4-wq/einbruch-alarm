@@ -37,4 +37,13 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add state*.json
-          git diff --cached --quiet || (git commit -m "Status aktualisiert" && git push)
+          git diff --cached --quiet && exit 0
+          git commit -m "Status aktualisiert"
+          # GitHub bricht Pushes gelegentlich ab (Netzwerk-Aussetzer): bis zu 3 Versuche
+          for versuch in 1 2 3; do
+            git push && exit 0
+            echo "Push fehlgeschlagen (Versuch $versuch), neuer Versuch in 20 s"
+            sleep 20
+            git pull --rebase -q origin main || true
+          done
+          exit 1
