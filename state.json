@@ -178,7 +178,8 @@
   "https://www.presseportal.de/blaulicht/pm/65857/6412923",
   "https://www.presseportal.de/blaulicht/pm/30127/6413162",
   "https://www.presseportal.de/blaulicht/pm/30127/6413351",
-  "https://www.presseportal.de/blaulicht/pm/65857/6413344"
+  "https://www.presseportal.de/blaulicht/pm/65857/6413344",
+  "https://www.presseportal.de/blaulicht/pm/30127/6413368"
  ],
  "heartbeat": "2026-12-18",
  "einbrueche": [
@@ -452,8 +453,9 @@
   "0b1169f224859754",
   "e432fb91a4159de7",
   "bc11425715c81378",
-  "f25554872277f83d"
+  "f25554872277f83d",
+  "63819f60cb318d3c"
  ],
- "letzter_lauf": "2026-12-18T14:59+00:00",
+ "letzter_lauf": "2026-12-18T15:54+00:00",
  "gemeldete_einbrueche": []
 }
