@@ -5,7 +5,13 @@ on:
     - cron: "37 6 * * 0"    # sonntags 7:37 (Winter) / 8:37 (Sommer): Vorschau an den Admin-Kanal, kommt vor 12 Uhr an
     - cron: "37 14 * * 0"   # sonntags 16:37 Uhr Sommerzeit: Wochenausblick (kommt ca. 17–18 Uhr an)
     - cron: "37 15 * * 0"   # sonntags 16:37 Uhr Winterzeit: Wochenausblick (kommt ca. 17–18 Uhr an)
-  workflow_dispatch:         # manueller Start = Testlauf: Wochenausblick + heutiger Stand
+  workflow_dispatch:         # manueller Start: Vorschau an den Admin-Kanal (Standard) oder Testlauf an die Gruppe
+    inputs:
+      ziel:
+        description: Wohin?
+        type: choice
+        options: [vorschau-admin, test-gruppe]
+        default: vorschau-admin
 # Warnungen bei einem Wechsel auf Rot oder Gelb-Rot prüft der Einbruch-Alarm stündlich.
 
 jobs:
@@ -22,6 +28,10 @@ jobs:
           fehler=0
           for ort in $(python3 -c "import json;print(' '.join(json.load(open('orte.json'))))"); do
             echo "===== $ort ====="
-            ORT=$ort python3 ampel.py "${{ github.event.schedule }}" || fehler=1
+            modus="${{ github.event.schedule }}"
+            if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.ziel }}" != "test-gruppe" ]; then
+              modus="37 6 * * 0"   # wie die Sonntagsvorschau: nur Admin-Kanal
+            fi
+            ORT=$ort python3 ampel.py "$modus" || fehler=1
           done
           exit $fehler
