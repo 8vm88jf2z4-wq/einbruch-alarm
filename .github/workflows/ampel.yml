@@ -1,22 +1,27 @@
 name: Risikoampel
+run-name: Risikoampel ${{ inputs.ziel || github.event.schedule }}
 
 on:
   schedule:
     - cron: "37 6 * * 0"    # sonntags 7:37 (Winter) / 8:37 (Sommer): Vorschau an den Admin-Kanal, kommt vor 12 Uhr an
     - cron: "37 14 * * 0"   # sonntags 16:37 Uhr Sommerzeit: Wochenausblick (kommt ca. 17–18 Uhr an)
     - cron: "37 15 * * 0"   # sonntags 16:37 Uhr Winterzeit: Wochenausblick (kommt ca. 17–18 Uhr an)
-  workflow_dispatch:         # manueller Start: Vorschau an den Admin-Kanal (Standard) oder Testlauf an die Gruppe
+  workflow_dispatch:         # manueller Start: Vorschau an den Admin-Kanal (Standard), Testlauf an die Gruppe,
+                             # oder ausblick-gruppe = echter Wochenausblick vorgezogen (der geplante am Abend entfällt dann)
     inputs:
       ziel:
         description: Wohin?
         type: choice
-        options: [vorschau-admin, test-gruppe]
+        options: [vorschau-admin, test-gruppe, ausblick-gruppe]
         default: vorschau-admin
 # Warnungen bei einem Wechsel auf Rot oder Gelb-Rot prüft der Einbruch-Alarm stündlich.
 
 jobs:
   bewerten:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
     steps:
       - uses: actions/checkout@v4
 
@@ -24,12 +29,23 @@ jobs:
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           NTFY_TOPIC_LINDENALLEE: ${{ secrets.NTFY_TOPIC_LINDENALLEE }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           fehler=0
+          # Wurde der Wochenausblick heute schon von Hand vorgezogen? Dann den abendlichen auslassen.
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" != "37 6 * * 0" ]; then
+            heute=$(TZ=Europe/Berlin date +%F)
+            schon=$(gh api "repos/${{ github.repository }}/actions/workflows/ampel.yml/runs?event=workflow_dispatch&per_page=20" \
+              -q "[.workflow_runs[] | select((.name|contains(\"ausblick-gruppe\")) and .conclusion==\"success\" and (.created_at[0:10] >= \"$heute\"))] | length")
+            if [ "${schon:-0}" -gt 0 ]; then echo "Wochenausblick wurde heute schon vorgezogen gesendet – entfällt."; exit 0; fi
+          fi
           for ort in $(python3 -c "import json;print(' '.join(json.load(open('orte.json'))))"); do
             echo "===== $ort ====="
             modus="${{ github.event.schedule }}"
-            if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.ziel }}" != "test-gruppe" ]; then
+            if [ "${{ inputs.ziel }}" = "ausblick-gruppe" ]; then
+              stunde=$((16 - $(TZ=Europe/Berlin date +%z | cut -c3)))   # wie der geplante Abendlauf
+              modus="37 $stunde * * 0"
+            elif [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.ziel }}" != "test-gruppe" ]; then
               modus="37 6 * * 0"   # wie die Sonntagsvorschau: nur Admin-Kanal
             fi
             ORT=$ort python3 ampel.py "$modus" || fehler=1
