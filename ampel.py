@@ -31,7 +31,7 @@ PUNKTE = {
     "werktag": 1,           # Mo–Fr, kein Feiertag
     "feiertag": 1,
     "ferien": 1,            # Schulferien NRW
-    "anlass": 1,            # St. Martin, Halloween, Weihnachten, Silvester, Karneval
+    "anlass": 1,            # St. Martin, Halloween, Heiligabend, Silvester, Karneval
     "regen": 1,             # mind. 3 Stunden Regen
     "einbrueche_stadt": 1,  # Übergang: mind. 3 Einbruchsmeldungen anderswo in 7 Tagen
     "trend_hoch": 1,        # Einbrüche in MG/Viersen mind. 1,5-mal so viele wie üblich
@@ -177,8 +177,8 @@ def besondere_abende(jahr):
     abende = {
         o - timedelta(52): "Weiberfastnacht", o - timedelta(48): "Rosenmontag",
         o - timedelta(47): "Veilchendienstag", date(jahr, 10, 31): "Halloween",
-        date(jahr, 12, 24): "Heiligabend", date(jahr, 12, 25): "Weihnachten",
-        date(jahr, 12, 26): "Weihnachten", date(jahr, 12, 31): "Silvester",
+        date(jahr, 12, 24): "Heiligabend", date(jahr, 12, 31): "Silvester",
+        # 1./2. Weihnachtstag zählen schon als Feiertag (sonst doppelt)
     }
     for t in range(8, 13):  # Hauptzeit der Martinszüge
         abende[date(jahr, 11, t)] = "St.-Martins-Zeit"
