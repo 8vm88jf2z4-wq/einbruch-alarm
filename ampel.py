@@ -39,7 +39,7 @@ PUNKTE = {
     "veranstaltung": 1,     # Heimspiel Borussia oder eingetragene Großveranstaltung
     "lokales_fest": 1,      # Schützenfest, Kirmes, Karnevalszug im Ort (orte.json: lokale_termine)
     "brueckentag": 1,       # Werktag zwischen Feiertag und Wochenende
-    "zwischen_den_jahren": 1,  # 27.–30.12.: viele verreist (31.12. Silvester, 1.1. Neujahr zählen eigens)
+    "zwischen_den_jahren": 2,  # 27.–30.12.: viele verreist (31.12. Silvester, 1.1. Neujahr zählen eigens)
 }
 # Weitere Großveranstaltungen von Hand eintragen: date(Jahr, Monat, Tag): "Name"
 VERANSTALTUNGEN = {
