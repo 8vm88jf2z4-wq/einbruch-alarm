@@ -39,7 +39,7 @@ PUNKTE = {
     "veranstaltung": 1,     # Heimspiel Borussia oder eingetragene Großveranstaltung
     "lokales_fest": 1,      # Schützenfest, Kirmes, Karnevalszug im Ort (orte.json: lokale_termine)
     "brueckentag": 1,       # Werktag zwischen Feiertag und Wochenende
-    "zwischen_den_jahren": 2,  # 27.–30.12.: viele verreist (31.12. Silvester, 1.1. Neujahr zählen eigens)
+    "zwischen_den_jahren": 1,  # 27.–30.12.: viele verreist; diese Tage sind immer mindestens Gelb
 }
 # Weitere Großveranstaltungen von Hand eintragen: date(Jahr, Monat, Tag): "Name"
 VERANSTALTUNGEN = {
@@ -422,6 +422,8 @@ def bewerte(tag, ferien, regen, einbrueche, beobachtungen=(), veranstaltungen=No
 
     # Rahmenbedingungen allein ergeben höchstens Gelb; Rot und Gelb-Rot nur durch Ereignisse.
     stufe = ereignis_stufe(tag, einbrueche, beobachtungen) or ("GELB" if punkte >= GELB_AB else "GRÜN")
+    if stufe == "GRÜN" and tag.month == 12 and 27 <= tag.day <= 30:
+        stufe = "GELB"  # zwischen den Jahren: immer mindestens Gelb, egal welcher Wochentag
     return stufe, ereignis_gruende(tag, einbrueche, beobachtungen, jetzt) + gruende, su
 
 
