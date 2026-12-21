@@ -180,7 +180,11 @@
   "https://www.presseportal.de/blaulicht/pm/30127/6413351",
   "https://www.presseportal.de/blaulicht/pm/65857/6413344",
   "https://www.presseportal.de/blaulicht/pm/30127/6413368",
-  "https://www.presseportal.de/blaulicht/pm/30127/6413392"
+  "https://www.presseportal.de/blaulicht/pm/30127/6413392",
+  "https://www.presseportal.de/blaulicht/pm/30127/6414569",
+  "https://www.presseportal.de/blaulicht/pm/30127/6414373",
+  "https://www.presseportal.de/blaulicht/pm/65857/6414232",
+  "https://www.presseportal.de/blaulicht/pm/65857/6414220"
  ],
  "heartbeat": "2026-12-18",
  "einbrueche": [
@@ -354,6 +358,20 @@
    "lokal": false,
    "ort": "",
    "titel": "POL-VIE: Viersen-Dülken: Polizei erwischt Einbrecher auf frischer Tat"
+  },
+  {
+   "datum": "2026-12-21",
+   "zeit": "2026-12-21T11:00+01:00",
+   "lokal": false,
+   "ort": "",
+   "titel": "POL-VIE: Brüggen: Einbruch in ASB-Gebäude - Polizei sucht Zeugen"
+  },
+  {
+   "datum": "2026-12-21",
+   "zeit": "2026-12-21T10:59+01:00",
+   "lokal": false,
+   "ort": "",
+   "titel": "POL-VIE: Kempen-Tönisberg: Tresor aus Grundschule gestohlen"
   }
  ],
  "beobachtungen": [],
@@ -456,8 +474,12 @@
   "bc11425715c81378",
   "f25554872277f83d",
   "63819f60cb318d3c",
-  "fd37d165ed2752d4"
+  "fd37d165ed2752d4",
+  "4a49ff5838b5454f",
+  "7c2ba5119a262b5a",
+  "5e227bf26227496b",
+  "c81c0fdea562fab0"
  ],
- "letzter_lauf": "2026-12-21T05:51+00:00",
+ "letzter_lauf": "2026-12-21T15:42+00:00",
  "gemeldete_einbrueche": []
 }
