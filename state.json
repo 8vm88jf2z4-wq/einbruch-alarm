@@ -191,7 +191,14 @@
   "https://www.presseportal.de/blaulicht/pm/65857/6415162",
   "https://www.presseportal.de/blaulicht/pm/30127/6415344",
   "https://www.presseportal.de/blaulicht/pm/30127/6415227",
-  "https://www.presseportal.de/blaulicht/pm/65857/6415257"
+  "https://www.presseportal.de/blaulicht/pm/65857/6415257",
+  "https://www.presseportal.de/blaulicht/pm/30127/6415827",
+  "https://www.presseportal.de/blaulicht/pm/30127/6415789",
+  "https://www.presseportal.de/blaulicht/pm/30127/6415743",
+  "https://www.presseportal.de/blaulicht/pm/65857/6415871",
+  "https://www.presseportal.de/blaulicht/pm/65857/6415787",
+  "https://www.presseportal.de/blaulicht/pm/65857/6415785",
+  "https://www.presseportal.de/blaulicht/pm/65857/6415783"
  ],
  "heartbeat": "2026-12-18",
  "einbrueche": [
@@ -379,6 +386,34 @@
    "lokal": false,
    "ort": "",
    "titel": "POL-VIE: Kempen-Tönisberg: Tresor aus Grundschule gestohlen"
+  },
+  {
+   "datum": "2026-12-23",
+   "zeit": "2026-12-23T12:36+01:00",
+   "lokal": false,
+   "ort": "",
+   "titel": "POL-MG: Einbruch in Jugendzentrum - Polizei sucht Zeugen"
+  },
+  {
+   "datum": "2026-12-23",
+   "zeit": "2026-12-23T12:00+01:00",
+   "lokal": false,
+   "ort": "",
+   "titel": "POL-VIE: Niederkrüchten-Elmpt: Einbruch in Supermarkt - Zigaretten gestohlen"
+  },
+  {
+   "datum": "2026-12-23",
+   "zeit": "2026-12-23T11:59+01:00",
+   "lokal": false,
+   "ort": "",
+   "titel": "POL-VIE: Willich-Anrath: Einbruch in eine Lagerhalle - Hinweise bitte an die Polizei"
+  },
+  {
+   "datum": "2026-12-23",
+   "zeit": "2026-12-23T11:58+01:00",
+   "lokal": false,
+   "ort": "",
+   "titel": "POL-VIE: Kempen: Einbruch in Reihenhaus - Polizei sucht Zeuginnen und Zeugen"
   }
  ],
  "beobachtungen": [],
@@ -492,8 +527,15 @@
   "ba3bbb39adf49496",
   "20d835fc703dca22",
   "a7fc851c4bdb2963",
-  "fb73d0191c141d34"
+  "fb73d0191c141d34",
+  "1a753156b88c463f",
+  "92410ee63f9d2af1",
+  "5d8c1bedbbc42734",
+  "b448450b2da8b882",
+  "c740768e27a05809",
+  "42d7e71bb29ea942",
+  "5e8c61642dca8e1b"
  ],
- "letzter_lauf": "2026-12-23T07:20+00:00",
+ "letzter_lauf": "2026-12-23T14:58+00:00",
  "gemeldete_einbrueche": []
 }
