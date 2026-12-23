@@ -198,7 +198,8 @@
   "https://www.presseportal.de/blaulicht/pm/65857/6415871",
   "https://www.presseportal.de/blaulicht/pm/65857/6415787",
   "https://www.presseportal.de/blaulicht/pm/65857/6415785",
-  "https://www.presseportal.de/blaulicht/pm/65857/6415783"
+  "https://www.presseportal.de/blaulicht/pm/65857/6415783",
+  "https://www.presseportal.de/blaulicht/pm/30127/6415985"
  ],
  "heartbeat": "2026-12-18",
  "einbrueche": [
@@ -418,7 +419,7 @@
  ],
  "beobachtungen": [],
  "seit": "2026-11-21",
- "ampel_ereignisstufe": "KEINE",
+ "ampel_ereignisstufe": "GELB-ROT",
  "gesundheit": {
   "Polizei Mönchengladbach": 0,
   "Kreispolizei Viersen": 0
@@ -534,8 +535,9 @@
   "b448450b2da8b882",
   "c740768e27a05809",
   "42d7e71bb29ea942",
-  "5e8c61642dca8e1b"
+  "5e8c61642dca8e1b",
+  "6f322cd42a7437e7"
  ],
- "letzter_lauf": "2026-12-23T14:58+00:00",
+ "letzter_lauf": "2026-12-23T17:49+00:00",
  "gemeldete_einbrueche": []
 }
