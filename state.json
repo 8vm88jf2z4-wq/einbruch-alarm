@@ -199,7 +199,8 @@
   "https://www.presseportal.de/blaulicht/pm/65857/6415787",
   "https://www.presseportal.de/blaulicht/pm/65857/6415785",
   "https://www.presseportal.de/blaulicht/pm/65857/6415783",
-  "https://www.presseportal.de/blaulicht/pm/30127/6415985"
+  "https://www.presseportal.de/blaulicht/pm/30127/6415985",
+  "https://www.presseportal.de/blaulicht/pm/30127/6416112"
  ],
  "heartbeat": "2026-12-18",
  "einbrueche": [
@@ -415,6 +416,13 @@
    "lokal": false,
    "ort": "",
    "titel": "POL-VIE: Kempen: Einbruch in Reihenhaus - Polizei sucht Zeuginnen und Zeugen"
+  },
+  {
+   "datum": "2026-12-24",
+   "zeit": "2026-12-24T11:31+01:00",
+   "lokal": false,
+   "ort": "",
+   "titel": "POL-MG: Berichtigung zur Meldung: Einbruch in Jugendzentrum"
   }
  ],
  "beobachtungen": [],
@@ -536,8 +544,9 @@
   "c740768e27a05809",
   "42d7e71bb29ea942",
   "5e8c61642dca8e1b",
-  "6f322cd42a7437e7"
+  "6f322cd42a7437e7",
+  "49a2c08d14f2d83a"
  ],
- "letzter_lauf": "2026-12-24T08:58+00:00",
+ "letzter_lauf": "2026-12-24T16:36+00:00",
  "gemeldete_einbrueche": []
 }
