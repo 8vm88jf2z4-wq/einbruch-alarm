@@ -39,7 +39,6 @@ PUNKTE = {
     "veranstaltung": 1,     # Heimspiel Borussia oder eingetragene Großveranstaltung
     "lokales_fest": 1,      # Schützenfest, Kirmes, Karnevalszug im Ort (orte.json: lokale_termine)
     "brueckentag": 1,       # Werktag zwischen Feiertag und Wochenende
-    "zwischen_den_jahren": 1,  # 27.–30.12.: viele verreist (normaler Faktor, kein Pflicht-Gelb)
 }
 # Weitere Großveranstaltungen von Hand eintragen: date(Jahr, Monat, Tag): "Name"
 VERANSTALTUNGEN = {
@@ -399,8 +398,6 @@ def bewerte(tag, ferien, regen, einbrueche, beobachtungen=(), veranstaltungen=No
     if event:
         plus("veranstaltung", event)
 
-    if tag.month == 12 and 27 <= tag.day <= 30:
-        plus("zwischen_den_jahren", "zwischen den Jahren")
     feiertag = feiertage_nrw(tag.year).get(tag)
     anlass = besondere_abende(tag.year).get(tag)
     if anlass and anlass != feiertag:
