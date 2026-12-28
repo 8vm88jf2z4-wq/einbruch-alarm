@@ -201,7 +201,16 @@
   "https://www.presseportal.de/blaulicht/pm/65857/6415783",
   "https://www.presseportal.de/blaulicht/pm/30127/6415985",
   "https://www.presseportal.de/blaulicht/pm/30127/6416112",
-  "https://www.presseportal.de/blaulicht/pm/30127/6416323"
+  "https://www.presseportal.de/blaulicht/pm/30127/6416323",
+  "https://www.presseportal.de/blaulicht/pm/30127/6417288",
+  "https://www.presseportal.de/blaulicht/pm/30127/6417153",
+  "https://www.presseportal.de/blaulicht/pm/30127/6416927",
+  "https://www.presseportal.de/blaulicht/pm/65857/6417405",
+  "https://www.presseportal.de/blaulicht/pm/65857/6417401",
+  "https://www.presseportal.de/blaulicht/pm/65857/6417399",
+  "https://www.presseportal.de/blaulicht/pm/65857/6417398",
+  "https://www.presseportal.de/blaulicht/pm/65857/6417396",
+  "https://www.presseportal.de/blaulicht/pm/65857/6417393"
  ],
  "heartbeat": "2026-12-25",
  "einbrueche": [
@@ -424,6 +433,20 @@
    "lokal": false,
    "ort": "",
    "titel": "POL-MG: Berichtigung zur Meldung: Einbruch in Jugendzentrum"
+  },
+  {
+   "datum": "2026-12-28",
+   "zeit": "2026-12-28T15:18+01:00",
+   "lokal": false,
+   "ort": "",
+   "titel": "POL-VIE: Viersen: Zwei Einbrüche - Kripo sucht Zeuginnen und Zeugen"
+  },
+  {
+   "datum": "2026-12-28",
+   "zeit": "2026-12-28T15:17+01:00",
+   "lokal": false,
+   "ort": "",
+   "titel": "POL-VIE: Grefrath: Unbekannte brechen in Wohn- und Geschäftsräume ein"
   }
  ],
  "beobachtungen": [],
@@ -547,8 +570,17 @@
   "5e8c61642dca8e1b",
   "6f322cd42a7437e7",
   "49a2c08d14f2d83a",
-  "b653827c6ae021df"
+  "b653827c6ae021df",
+  "9f7dc082d5a49a30",
+  "0585371a0cb9822f",
+  "b41e5c8371cc1fa7",
+  "5f6b5da3f83b825d",
+  "414a0d2cca6a8b45",
+  "3ab91cdb989e78b4",
+  "fb62c92472141aa9",
+  "aea4b3458c50f502",
+  "3439986b8c828a6f"
  ],
- "letzter_lauf": "2026-12-28T06:53+00:00",
+ "letzter_lauf": "2026-12-28T17:55+00:00",
  "gemeldete_einbrueche": []
 }
