@@ -211,7 +211,9 @@
   "https://www.presseportal.de/blaulicht/pm/65857/6417398",
   "https://www.presseportal.de/blaulicht/pm/65857/6417396",
   "https://www.presseportal.de/blaulicht/pm/65857/6417393",
-  "https://www.presseportal.de/blaulicht/pm/30127/6417476"
+  "https://www.presseportal.de/blaulicht/pm/30127/6417476",
+  "https://www.presseportal.de/blaulicht/pm/65857/6417645",
+  "https://www.presseportal.de/blaulicht/pm/65857/6417643"
  ],
  "heartbeat": "2026-12-25",
  "einbrueche": [
@@ -448,6 +450,13 @@
    "lokal": false,
    "ort": "",
    "titel": "POL-VIE: Grefrath: Unbekannte brechen in Wohn- und Geschäftsräume ein"
+  },
+  {
+   "datum": "2026-12-29",
+   "zeit": "2026-12-29T10:11+01:00",
+   "lokal": false,
+   "ort": "",
+   "titel": "POL-VIE: Kempen: Unbekannte brechen in Getränkemarkt ein"
   }
  ],
  "beobachtungen": [],
@@ -581,8 +590,10 @@
   "fb62c92472141aa9",
   "aea4b3458c50f502",
   "3439986b8c828a6f",
-  "9c96f27ca2d04c35"
+  "9c96f27ca2d04c35",
+  "ba844b263ebdd8a0",
+  "82817388460584e1"
  ],
- "letzter_lauf": "2026-12-29T01:58+00:00",
+ "letzter_lauf": "2026-12-29T09:43+00:00",
  "gemeldete_einbrueche": []
 }
